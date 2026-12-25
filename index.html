@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Mi plan 1.12. Letra: Barlow, Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow), SIL Open Font License 1.1 (https://openfontlicense.org). -->
+<!-- Mi plan 1.13. Letra: Barlow, Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow), SIL Open Font License 1.1 (https://openfontlicense.org). -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15181e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NXCM5lh1WK6NSCyvMLMTIHbOYq1OoXiZnWOXcVrUjJE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DyPzwFZcL2lnbh5DoP1SowOs5HvrSG1+wHJbb0EpHY0='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Mi plan de entrenamiento</title>
 <meta name="robots" content="noindex,nofollow">
@@ -199,6 +199,13 @@ body.soloinst nav.main,body.soloinst .top,body.soloinst .view{display:none!impor
 .res:empty{display:none}#grasa table .ib{width:40px;height:40px;border:0;color:var(--g)}#grasa td{padding:2px 4px}
 
 .figura{display:block;width:100%;max-width:460px;height:auto;margin:0 auto}.figura.una{max-width:250px}.figura text{font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;fill:#fff}.figura text.tt{fill:var(--ink)}
+/* figura a pantalla completa */
+#grasa .figura{touch-action:manipulation;cursor:pointer}.ampl{text-align:center;margin-top:6px!important}
+html.visor{overflow:hidden}
+#visor{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;background:var(--card);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#visor[hidden]{display:none}
+#visor .figura{position:absolute;left:0;top:0;max-width:none;margin:0}
+#visor p{text-wrap:balance;position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));text-align:center;color:var(--g);font-size:15px;padding:0 20px;pointer-events:none}#visor.cerca p{display:none}
+#visor .ib{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:50px;height:50px;border-radius:25px;background:var(--card);color:var(--ink);border-color:var(--g)}
 </style>
 </head>
 <body class="sinnav">
@@ -273,11 +280,12 @@ body.soloinst nav.main,body.soloinst .top,body.soloinst .view{display:none!impor
 <section class="view" id="v-priv"><header class="cab atr"><button class="ib" data-ir="atras" aria-label="Volver"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1>Privacidad y avisos</h1></header><main id="pv"></main></section>
 <section class="view" id="v-evid"><header class="cab atr"><button class="ib" data-ir="atras" aria-label="Volver"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1>En qué se basa la app</h1></header><main><section class="card ev" id="evid"></section></main></section>
 
+<div id="visor" role="dialog" aria-modal="true" aria-label="Figura en grande" hidden><p></p><button class="ib" id="vcierra" aria-label="Cerrar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="timer"><span id="tlabel">Descanso</span><b id="tval">0:00</b><button class="btn sec" id="tplus">+30 s</button><button class="ib" id="tstop" aria-label="Cerrar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button></div>
 
 <script>'use strict';
-const APP="Mi plan",VERSION="1.12";
+const APP="Mi plan",VERSION="1.13";
 const LS='plan_ev_v1';
 /* En la app de Android existe window.AppAndroid (guardado propio, exportar y copiar). En el navegador se usa localStorage. */
 const NAT=window.AppAndroid||null;
@@ -1818,8 +1826,45 @@ function figuraHtml(L,sx){
     const q=d==='d'?[-15,-15,15,15]:[0,-20,0,20],s=6.5*k+1.5;
     return '<path d="M'+f(a)+' '+f(b)+'L'+x+' '+y+'" stroke="#c62828" stroke-width="'+f(3.4*k+.8)+'"/><path d="M'+(x+q[0])+' '+(y+q[1])+'L'+(x+q[2])+' '+(y+q[3])+'" stroke="#c62828" stroke-width="'+f(s)+'" stroke-linecap="round"/><circle cx="'+f(a)+'" cy="'+f(b)+'" r="'+f(31*k)+'" fill="#c62828"/><text x="'+f(a)+'" y="'+f(b+13*k)+'" text-anchor="middle" font-size="'+f(38*k)+'">'+(i+1)+'</text>'}).join('');
   const T=(x,t)=>'<text class="tt" x="'+x+'" y="-22" text-anchor="middle" font-size="'+f(39*k)+'">'+t+'</text>';
-  return '<svg class="figura'+(det?'':' una')+'" viewBox="'+x0+' -62 '+W+' 640" role="img" aria-label="Dónde se mide, en el lado derecho del cuerpo: '+L.map((p,i)=>(i+1)+', '+PLI[p][0].toLowerCase()).join('; ')+'"><image href="'+FIGURA+'" width="730" height="578"/>'+T(183,'Por delante')+(det?T(547,'Por detrás'):'')+m+'</svg>';
+  return '<svg class="figura'+(det?'':' una')+'" viewBox="'+x0+' -62 '+W+' 640" tabindex="0" role="img" aria-label="Dónde se mide, en el lado derecho del cuerpo: '+L.map((p,i)=>(i+1)+', '+PLI[p][0].toLowerCase()).join('; ')+'"><image href="'+FIGURA+'" width="730" height="578"/>'+T(183,'Por delante')+(det?T(547,'Por detrás'):'')+m+'</svg><p class="sub ampl">Toca dos veces la figura para verla en grande.</p>';
 }
+/* ============ LA FIGURA A PANTALLA COMPLETA ============ */
+/* se abre con dos toques; dentro, dos dedos o dos toques para acercar y uno para moverla. Cambia el tamaño, no la escala, para que las líneas y los números salgan siempre nítidos */
+const visor=(()=>{
+  const V=$('visor'),C=$('vcierra'),P=new Map();let on=false,I=null,W=0,H=0,w=0,h=0,s=1,s0=1,x=0,y=0,toque=null,ult=null,vuelve=null;
+  const MAX=6,lim=(v,t,d)=>d<=t?(t-d)/2:Math.min(0,Math.max(t-d,v));
+  const pinta=()=>{x=lim(x,W,w*s);y=lim(y,H,h*s);I.style.width=w*s+'px';I.style.height=h*s+'px';I.style.transform='translate('+x+'px,'+y+'px)';V.classList.toggle('cerca',s>s0*1.01)};
+  /* acerca o aleja dejando quieto el punto (cx, cy) de la pantalla */
+  const zoom=(n,cx,cy)=>{n=Math.min(MAX,Math.max(1,n));x=cx-(cx-x)*n/s;y=cy-(cy-y)*n/s;s=n;pinta()};
+  const encaja=()=>{if(!on)return;const b=I.viewBox.baseVal;W=V.clientWidth;H=V.clientHeight;const k=Math.min(W/b.width,H/b.height);w=b.width*k;h=b.height*k;
+    /* con las dos vistas y el móvil de pie, se abre con la de delante a todo lo ancho; la espalda queda al lado */
+    const ancha=b.width>b.height&&W<H;s=s0=ancha?Math.min(W/(w*.506),H/h):1;x=0;y=0;V.querySelector('p').textContent=ancha?'Desliza para ver la espalda. Con dos dedos, la acercas.':'Acércala con dos dedos o con dos toques.';pinta()};
+  const dos=()=>{const [a,b]=[...P.values()];return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
+  const cierra=()=>{if(!on)return;on=false;V.hidden=true;P.clear();toque=ult=null;I.remove();I=null;document.documentElement.classList.remove('visor');if(vuelve&&vuelve.isConnected)vuelve.focus({preventScroll:true})};
+  const abre=f=>{if(on)return;vuelve=f;on=true;I=f.cloneNode(true);I.removeAttribute('tabindex');I.setAttribute('class','figura');V.prepend(I);V.hidden=false;document.documentElement.classList.add('visor');encaja();C.focus({preventScroll:true})};
+  V.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});toque=P.size===1?{x:e.clientX,y:e.clientY,t:Date.now()}:null});
+  V.addEventListener('pointermove',e=>{
+    const p=P.get(e.pointerId);if(!p)return;
+    if(toque&&Math.hypot(e.clientX-toque.x,e.clientY-toque.y)>12)toque=null;
+    if(P.size===2){const a=dos();p.x=e.clientX;p.y=e.clientY;const b=dos();x+=b.x-a.x;y+=b.y-a.y;zoom(s*b.d/a.d,b.x,b.y)}
+    else{if(P.size===1&&s>1){x+=e.clientX-p.x;y+=e.clientY-p.y;pinta()}p.x=e.clientX;p.y=e.clientY}
+  });
+  const fin=e=>{
+    if(!P.delete(e.pointerId))return;const t=toque;toque=null;
+    if(e.type!=='pointerup'||!t||Date.now()-t.t>350){ult=null;return}
+    if(ult&&Date.now()-ult.t<400&&Math.hypot(t.x-ult.x,t.y-ult.y)<45){ult=null;zoom(s>s0*1.01?s0:Math.min(MAX,s0*2.4),t.x,t.y)}else ult={x:t.x,y:t.y,t:Date.now()};
+  };
+  V.addEventListener('pointerup',fin);V.addEventListener('pointercancel',fin);
+  V.addEventListener('wheel',e=>{e.preventDefault();zoom(s*Math.exp(-e.deltaY/400),e.clientX,e.clientY)},{passive:false});
+  /* en el iPhone, que el gesto de ampliar no lo coja la página */
+  ['gesturestart','touchmove'].forEach(t=>V.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+  C.addEventListener('click',cierra);window.addEventListener('resize',encaja);
+  document.addEventListener('keydown',e=>{if(!on)return;if(e.key==='Escape')cierra();else if(e.key==='Tab'){e.preventDefault();C.focus()}});
+  let antes=0;const fig=e=>e.target.closest&&e.target.closest('svg.figura');
+  $('grasa').addEventListener('click',e=>{const f=fig(e);if(!f)return;const t=Date.now();if(t-antes<450){antes=0;abre(f)}else antes=t});
+  $('grasa').addEventListener('keydown',e=>{const f=fig(e);if(f&&e.key==='Enter'){e.preventDefault();abre(f)}});
+  return{get on(){return on},cierra,estado:()=>({s,s0,x,y,w,h,W,H})};
+})();
 /* ============ EN QUÉ SE BASA LA APP ============ */
 /* [título, qué se sabe, qué hace la app]. Sin citas, autores, años ni bibliografía: así lo quiere el dueño de la app */
 const EV=[
@@ -3078,6 +3123,7 @@ function updTop(){
 }
 /* botón Atrás de Android y flechas de la app: 1 si ha hecho algo, 0 si hay que salir */
 function atras(){
+  if(visor.on){visor.cierra();return 1}
   if(curView==='ini')return 0;
   if(curView==='priv'&&!aceptado()){show('ini');return 1}
   if(['priv','evid'].includes(curView)){show('datos');return 1}
