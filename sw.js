@@ -1,5 +1,5 @@
 /* Mi plan: guarda la app para usarla sin conexión. No guarda ni envía datos personales. */
-const V='mi-plan-1.11-3c058ac42f';
+const V='mi-plan-1.12-610fcb76a5';
 const F=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mi-plan-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
