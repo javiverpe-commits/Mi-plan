@@ -1,5 +1,5 @@
-/* Marcador de «Mi plan»: recibe tres letras y unos puntos, los guarda en la Unión Europea y devuelve la tabla del grupo.
-   No guarda nombres (tampoco el del grupo), edades, pesos, correos ni direcciones IP.
+/* Marcador de «Mi plan»: recibe un nombre o nick, un nivel y unos puntos, los guarda en la Unión Europea y devuelve la tabla del grupo.
+   No guarda el nombre del grupo, edades, pesos, correos ni direcciones IP.
    Cada grupo tiene un código que genera la app: 11 símbolos que salen de la llave de quien lo crea y uno de comprobación.
    Quien tiene esa llave demuestra que el grupo es suyo sin que aquí se guarde nada. CLAVES (secreto) son las claves de los grupos de antes. */
 import { DurableObject } from 'cloudflare:workers';
@@ -14,6 +14,9 @@ const lunes = d => { const t = Date.parse(txt(d)), w = (new Date(t).getUTCDay() 
 const ent = (v, a, b) => Number.isInteger(v) && v >= a && v <= b ? v : null;
 const num = (v, a, b) => typeof v === 'number' && isFinite(v) && v >= a && v <= b ? Math.round(v * 10) / 10 : null;
 const LLAVE = /^[0-9a-f]{32}$/;
+/* nombre o nick: de 2 a 12 letras, números, espacios, puntos o guiones. Las versiones antiguas mandan tres letras, que también valen */
+const NICK = /^[A-Za-z0-9À-ÖØ-öø-ÿ][A-Za-z0-9À-ÖØ-öø-ÿ ._·-]{1,11}$/, esNick = s => typeof s === 'string' && NICK.test(s) && s.trim() === s && !s.includes('  ');
+const llano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();   // «José» y «JOSE» son el mismo nombre
 const obj = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {};
 const norma = s => typeof s === 'string' ? s.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase() : '';
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -34,7 +37,7 @@ export async function codigoDe(d) {
 
 /* deja solo números dentro de lo posible. Lo demás se tira */
 export function limpia(p, ahora) {
-  p = obj(p); const r = { s: {}, m: {}, f: null }, hoy = lunes(ahora), max = txt(Date.parse(hoy) + 7 * DIA), min = txt(Date.parse(hoy) - 14 * DIA);
+  p = obj(p); const r = { s: {}, m: {}, f: null, n: null }, hoy = lunes(ahora), max = txt(Date.parse(hoy) + 7 * DIA), min = txt(Date.parse(hoy) - 14 * DIA);
   const meses = new Set([hoy, max, min].map(x => x.slice(0, 7))); meses.add(txt(Date.parse(hoy.slice(0, 7) + '-01') - DIA).slice(0, 7));
   for (const [k, v] of Object.entries(obj(p.s)).slice(0, 4)) {
     if (!esFecha(k) || lunes(Date.parse(k)) !== k || k < min || k > max || !Array.isArray(v)) continue;
@@ -46,6 +49,7 @@ export function limpia(p, ahora) {
     const pl = ent(v[1], 1, 42), h = pl == null ? null : ent(v[0], 0, pl); if (h != null) r.m[k] = [h, pl, v[2] == null ? null : num(v[2], 0, 60)];
   }
   if (Array.isArray(p.f)) { const x = ent(p.f[0], 10, 500), n = ent(p.f[1], 0, 4), s = ent(p.f[2], 1, 999), g = p.f[3] === 'm' ? 'm' : p.f[3] === 'h' ? 'h' : null; if (x != null && n != null && s != null && g) r.f = [x, n, s, g]; }
+  if (Array.isArray(p.n)) { const n = ent(p.n[0], 0, 4), s = ent(p.n[1], 1, 999), g = p.n[2] === 'm' || p.n[2] === 'h' ? p.n[2] : null; if (n != null && s != null && g) r.n = [n, s, g]; }
   return Object.keys(r.s).length ? r : null;
 }
 
@@ -80,9 +84,9 @@ export class Grupo extends DurableObject {
     if (this.cerrado()) return { mal: 'cerrado' }; if (this.echado(id)) return { mal: 'fuera' };
     if (!this.hay) { if (!estrena) return { mal: 'nuevo' }; this.tablas(); }
     const t = Date.now(); this.limpiaViejo(t);
-    const otro = this.uno('SELECT id FROM jug WHERE i = ?', i); if (otro && otro.id !== id) return { mal: 'letras' };
+    const q = llano(i); if (this.sql.exec('SELECT id, i FROM jug').toArray().some(j => j.id !== id && llano(j.i) === q)) return { mal: 'letras' };
     if (!this.uno('SELECT id FROM jug WHERE id = ?', id) && this.uno('SELECT COUNT(*) n FROM jug').n >= MAXJ) return { mal: 'lleno' };
-    this.sql.exec('INSERT INTO jug(id, i, act, f) VALUES(?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET i = excluded.i, act = excluded.act, f = excluded.f', id, i, t, p.f ? JSON.stringify(p.f) : null);
+    this.sql.exec('INSERT INTO jug(id, i, act, f) VALUES(?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET i = excluded.i, act = excluded.act, f = excluded.f', id, i, t, p.f || p.n ? JSON.stringify({ f: p.f, n: p.n }) : null);
     for (const [k, v] of Object.entries(p.s)) this.pon(id, 's' + k, v); for (const [k, v] of Object.entries(p.m)) this.pon(id, 'm' + k, v);
     if (await this.ctx.storage.getAlarm() == null) await this.ctx.storage.setAlarm(t + CADUCA * DIA + 36e5);
     return this.ve(id);
@@ -90,7 +94,7 @@ export class Grupo extends DurableObject {
   pon(id, per, v) { this.sql.exec('INSERT INTO pts(id, per, v) VALUES(?, ?, ?) ON CONFLICT(id, per) DO UPDATE SET v = excluded.v', id, per, JSON.stringify(v)); }
   ve(id) {
     const t = Date.now(), J = new Map(); if (!this.hay) return { j: [], hoy: lunes(t) };
-    for (const j of this.sql.exec('SELECT id, i, f FROM jug WHERE act >= ? ORDER BY i', t - CADUCA * DIA)) J.set(j.id, { i: j.i, yo: j.id === id ? 1 : 0, f: j.f ? JSON.parse(j.f) : null, s: {}, m: {} });
+    for (const j of this.sql.exec('SELECT id, i, f FROM jug WHERE act >= ? ORDER BY i', t - CADUCA * DIA)) { const v = j.f ? JSON.parse(j.f) : null, a = Array.isArray(v); J.set(j.id, { i: j.i, yo: j.id === id ? 1 : 0, f: a ? v : v && v.f, n: a ? v.slice(1) : v && v.n, s: {}, m: {} }); }   // hasta la 1.16, la columna guardaba solo la fuerza
     for (const x of this.sql.exec('SELECT id, per, v FROM pts')) { const j = J.get(x.id); if (j) j[x.per[0]][x.per.slice(1)] = JSON.parse(x.v); }
     return { j: [...J.values()], hoy: lunes(t) };
   }
@@ -138,14 +142,14 @@ export default {
     let ns = env.GRUPO; if (env.LOCAL !== '1') ns = ns.jurisdiction('eu');          // en Cloudflare, siempre en la Unión Europea
     const gr = ns.get(ns.idFromName(hg)), id = typeof o.k === 'string' && LLAVE.test(o.k) ? await sha(pre + o.k) : null;
     const mio = !!c && typeof o.d === 'string' && LLAVE.test(o.d) && await codigoDe(o.d) === c;
-    const sale = r => di(r, r.mal === 'prisa' ? 429 : r.mal ? 409 : 200), letras = typeof o.i === 'string' && /^[A-ZÑ0-9]{3}$/.test(o.i);
+    const sale = r => di(r, r.mal === 'prisa' ? 429 : r.mal ? 409 : 200), nick = esNick(o.i);
     if (o.a === 'tabla') return sale(await (mio ? gr.admin(id) : gr.tabla(id)));
-    if (o.a === 'cierra' || (letras && (o.a === 'echa' || o.a === 'readmite'))) return mio ? sale(await gr.manda(o.a, o.i, id)) : di({ mal: 'dueno' }, 403);
+    if (o.a === 'cierra' || (nick && (o.a === 'echa' || o.a === 'readmite'))) return mio ? sale(await gr.manda(o.a, o.i, id)) : di({ mal: 'dueno' }, 403);
     if (!id) return di({ mal: 'datos' }, 400);
     if (o.a === 'borra') return sale(await gr.borra(id));
     if (o.a === 'publica') {
       if (esFecha(o.x) && txt(Date.now()) > o.x) return di({ mal: 'vieja' }, 409);  // versión de prueba caducada
-      const p = limpia(o.p, Date.now()); if (!p || !letras) return di({ mal: 'datos' }, 400);
+      const p = limpia(o.p, Date.now()); if (!p || !nick) return di({ mal: 'datos' }, 400);
       let r = await gr.publica(id, o.i, p, !c);
       if (r.mal === 'nuevo') r = await ns.get(ns.idFromName('registro')).cupo() ? await gr.publica(id, o.i, p, true) : { mal: 'cupo' };
       if (mio && !r.mal) r = await gr.admin(id);

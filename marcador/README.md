@@ -1,6 +1,6 @@
 # Marcador de «Mi plan»
 
-Tabla de puntos entre conocidos, al estilo de las recreativas. La app abre esta página con tres letras y unos puntos; aquí se guardan y se enseña la tabla del grupo.
+Tabla de puntos entre conocidos, al estilo de las recreativas. La app abre esta página con un nombre o nick, un nivel y unos puntos; aquí se guardan y se enseña la tabla del grupo.
 
 ## Grupos
 
@@ -16,16 +16,16 @@ Después, cada cambio en este repositorio se pone en marcha solo. El secreto `CL
 
 ## Qué se guarda
 
-- Tres letras, sesiones, series, repeticiones, kilos, mejora y fuerza. Los menores no envían kilos, mejora ni fuerza.
-- Nada más: ni nombres, ni edades, ni pesos, ni correos.
+- El nombre o nick que elige cada persona (de 2 a 12 letras), su nivel, sesiones, series, repeticiones, kilos, mejora y fuerza. Los menores no envían nivel, kilos, mejora ni fuerza.
+- Nada más: ni edades, ni pesos, ni correos.
 - Los datos se piden siempre en la Unión Europea (`jurisdiction('eu')`).
 - Quien pasa 60 días sin publicar se borra solo, y el grupo entero cuando no queda nadie. Cualquiera puede borrarse desde la app o desde la página.
-- De quien es expulsado quedan sus letras y la huella de su llave en ese grupo, para que no vuelva a entrar.
+- De quien es expulsado quedan su nombre y la huella de su llave en ese grupo, para que no vuelva a entrar.
 
 ## Seguridad
 
 - Sin el código no se ve ni se publica nada, y no se puede adivinar.
-- Cada jugador tiene una llave al azar que solo está en su app: nadie puede publicar con las letras de otro. Aquí solo se guarda su huella, distinta en cada grupo.
+- Cada jugador tiene una llave al azar que solo está en su app: nadie puede publicar con el nombre de otro. Aquí solo se guarda su huella, distinta en cada grupo.
 - Topes: 100 personas por grupo, 60 peticiones por minuto y 40 grupos nuevos al día.
 - El servidor tira todo lo que no sea un número posible. Lo que no comprueba es si es verdad: cada uno publica lo que ha apuntado.
 
