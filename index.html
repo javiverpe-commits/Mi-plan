@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Mi plan 1.13. Letra: Barlow, Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow), SIL Open Font License 1.1 (https://openfontlicense.org). -->
+<!-- Mi plan 1.16. Letra: Barlow, Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow), SIL Open Font License 1.1 (https://openfontlicense.org). -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15181e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DyPzwFZcL2lnbh5DoP1SowOs5HvrSG1+wHJbb0EpHY0='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TIrPdOsHuAWAsxzLkksq+ZKSBltlSu/US0UdUhTmjLc='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Mi plan de entrenamiento</title>
 <meta name="robots" content="noindex,nofollow">
@@ -206,6 +206,30 @@ html.visor{overflow:hidden}
 #visor .figura{position:absolute;left:0;top:0;max-width:none;margin:0}
 #visor p{text-wrap:balance;position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));text-align:center;color:var(--g);font-size:15px;padding:0 20px;pointer-events:none}#visor.cerca p{display:none}
 #visor .ib{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:50px;height:50px;border-radius:25px;background:var(--card);color:var(--ink);border-color:var(--g)}
+
+/* niveles de fuerza */
+#niveles{scroll-margin-top:62px;display:flex;flex-direction:column;gap:12px}#niveles:empty{display:none}.niv .nh{display:flex;justify-content:space-between;align-items:flex-start}.niv .nh .sub{display:block}.nn{display:block;font:700 46px/1 'Barlow Condensed',sans-serif}.nd{font:700 20px/1.2 'Barlow Condensed',sans-serif;color:var(--g)}
+.barra{display:block;margin:2px 0}.barra .eje{fill:#8b919c}.barra .ya{fill:var(--ink)}.barra .es{fill:var(--y);stroke:var(--ink);stroke-width:2}.barra .no{fill:var(--card);stroke:#9aa1ad;stroke-width:2}
+.bar.alta{height:10px;border-radius:5px;margin:0}.bar.alta i{border-radius:5px}.ext2{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--g);margin-top:5px}
+.mas{font:700 23px/1 'Barlow Condensed',sans-serif;white-space:nowrap}.mas.neg{color:var(--g)}
+.ds{font:700 19px/1 'Barlow Condensed',sans-serif;width:34px;height:34px;border-radius:17px;border:2px solid #9aa1ad;color:var(--g);display:flex;align-items:center;justify-content:center;flex:none}.nv.ya .ds{background:var(--ink);border-color:var(--ink);color:var(--inv)}.nv.es .ds{background:var(--y);border-color:var(--ink);color:var(--on)}.nv.es .fi{font-weight:600}.nv.es .fi .sub{font-weight:400}
+.sube{position:fixed;top:0;right:0;bottom:0;left:0;z-index:70;background:#15181e;color:#fff;padding:calc(40px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:20px;overflow-y:auto}.sube[hidden]{display:none}.sube>*{width:100%;max-width:520px;margin-left:auto;margin-right:auto;flex:none}
+.sube>div>span{color:#ffc61a;font-weight:600;font-size:18px}.sube .nn{font-size:86px;margin:4px 0 2px}.sube em{font-style:normal;color:#c9ced8;font-size:18px}.sube p{font-size:18px;margin-bottom:12px}.sube .btn{background:#ffc61a;color:#15181e}
+.su{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #343a45}.su b{white-space:nowrap}.sube .barra .eje{fill:#6b7280}.sube .barra .ya{fill:#fff}.sube .barra .es{fill:#ffc61a;stroke:none}.sube .barra .no{fill:#15181e;stroke:#6b7280}
+.sube .btn:focus-visible{outline:0;box-shadow:none}
+.cinco>details{border-bottom:1px solid var(--line)}.cinco>details:last-child{border-bottom:0}.cinco summary{padding:8px 0;min-height:46px;font-weight:400;gap:10px}.cinco summary .mas{margin-left:auto}.cinco details>div{margin:0 0 12px!important;gap:8px!important}.sube .mito{color:#c9ced8}
+.top .pills #pNiv{background:#ffc61a;border-color:#ffc61a;color:#15181e;font-weight:600}.top .pills #pNiv:empty{display:none}.top .pills #pNiv.pend{background:none;color:#ffc61a}
+.niv .nh .nn+.sub{margin-top:2px}
+.sube .nn{line-height:1.12;margin:0 0 6px}.niv .nn{line-height:1.12}
+.cinco summary .fi{margin-right:auto}
+#pNiv{border:1px solid;border-radius:20px;padding:3px 9px;font-size:14px;line-height:1.35;white-space:nowrap;min-height:0;position:relative}#pNiv::after{content:'';position:absolute;top:-9px;bottom:-9px;left:0;right:0}
+/* día sin entreno */
+#v-hoy.libre .bar,#v-hoy.libre #hoy-n{display:none}#v-hoy.libre #exlist{gap:10px}#v-hoy.libre #exlist .sub{text-align:center}
+.sube .nn.lar{font-size:clamp(46px,17.2vw,86px)}.cinco summary .sub{font:400 15px/1.3 Barlow,system-ui,sans-serif;width:100%}.cinco summary .fi{gap:0}
+
+/* grupos del marcador y versión de prueba */
+.mg{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}.mg>b{font-size:18px;overflow-wrap:anywhere}.mg .sub{margin-top:-6px}
+#cad{max-width:680px;margin:0 auto;padding:12px 12px 0}#cad:empty{display:none}#cad .lnk{display:block;padding:8px 0 2px}
 </style>
 </head>
 <body class="sinnav">
@@ -227,6 +251,7 @@ html.visor{overflow:hidden}
 
 <header class="top" id="top"><h1>Mi plan</h1><p id="top-sub"></p><div class="pills" id="pills"></div></header>
 <nav class="main" id="nav" aria-label="Secciones"><button data-view="perfil">Perfil</button><button data-view="plan">Plan</button><button data-view="hoy">Hoy</button><button data-view="comida">Comida</button><button data-view="prog">Progreso</button><button data-view="datos">Datos</button></nav>
+<div id="cad"></div>
 
 <section class="view" id="v-perfil">
   <main>
@@ -259,6 +284,8 @@ html.visor{overflow:hidden}
   <main>
     <section class="card" id="semana"></section>
     <div id="review"></div>
+    <div id="niveles"></div>
+    <div id="marcador"></div>
     <section class="card" id="d-peso"><h2>Peso</h2>
       <div class="grid2"><label class="fld">Fecha<input type="date" id="wdate"></label><label class="fld">Peso, kg<input type="text" inputmode="decimal" id="wval"></label></div>
       <button class="btn sec" id="wadd">Guardar peso</button>
@@ -281,11 +308,12 @@ html.visor{overflow:hidden}
 <section class="view" id="v-evid"><header class="cab atr"><button class="ib" data-ir="atras" aria-label="Volver"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1>En qué se basa la app</h1></header><main><section class="card ev" id="evid"></section></main></section>
 
 <div id="visor" role="dialog" aria-modal="true" aria-label="Figura en grande" hidden><p></p><button class="ib" id="vcierra" aria-label="Cerrar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button></div>
+<div id="sube" class="sube" role="dialog" aria-modal="true" aria-label="Nivel de fuerza" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="timer"><span id="tlabel">Descanso</span><b id="tval">0:00</b><button class="btn sec" id="tplus">+30 s</button><button class="ib" id="tstop" aria-label="Cerrar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button></div>
 
 <script>'use strict';
-const APP="Mi plan",VERSION="1.13";
+const APP="Mi plan",VERSION="1.16",MARCADOR="https://mi-plan.javiverpe.workers.dev/",CADUCA="2027-08-31";
 const LS='plan_ev_v1';
 /* En la app de Android existe window.AppAndroid (guardado propio, exportar y copiar). En el navegador se usa localStorage. */
 const NAT=window.AppAndroid||null;
@@ -921,7 +949,7 @@ function comoHtml(e,nombre){
   return (nombre?'<p><b>'+esc(nombre)+'</b></p>':'')+'<p>'+esc(c[0])+'</p>'+trabaja(e)+'<ol class="pl pasos">'+c[1].map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'+(aire?'':'<p><b>Respira:</b> suelta el aire al hacer el esfuerzo y cógelo al volver.</p>')+(TRUCO[e.id]?'<p><b>Truco:</b> '+esc(TRUCO[e.id])+'</p>':'')+'<p><b>Evita</b> '+esc(c[2])+'</p>';
 }
 /* ============ ESTADO ============ */
-function blank(){return{v:1,profile:null,plan:null,sessions:{},weights:{},meas:{},fat:{},food:{},foods:[],meals:[],nut:{},equip:{},cfg:{},lastExport:null}}
+function blank(){return{v:1,profile:null,plan:null,sessions:{},weights:{},meas:{},fat:{},food:{},foods:[],meals:[],nut:{},equip:{},cfg:{},niv:{},lastExport:null}}
 /* Limpieza de datos: todo lo que entra (archivo importado o almacenamiento) pasa por aquí.
    Solo se conservan los campos conocidos, con su tipo, rango y longitud. */
 const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
@@ -1029,8 +1057,11 @@ function cleanDB(d){
   const C=cObj(d.cfg),ac=cObj(C.acep);
   if(okDate(ac.d)&&cNum(ac.v,1,99)!=null)o.cfg.acep={v:Math.round(ac.v),d:ac.d};
   if(['auto','oscuro'].includes(C.tema))o.cfg.tema=C.tema;
+  if(okDate(C.cad))o.cfg.cad=C.cad;   /* aviso de caducidad ya leído: el último día de esa versión de prueba */
   if(okDate(C.rir))o.cfg.rir=C.rir;   /* día en que se leyó qué es el RIR */
   if(C.oculta===true||cArr(cObj(d.profile).scr,20)[10]===true)o.cfg.oculta=true;   /* posición 10: trastorno alimentario, en las preguntas de antes */
+  o.niv=cleanNiv(d.niv);
+  const mr=limpiaMarc(d.marc);if(mr)o.marc=mr;
   o.lastExport=okDate(d.lastExport)?d.lastExport:null;
   return o;
 }
@@ -1043,7 +1074,7 @@ function loadDB(){
 let DB=loadDB();
 function persist(){try{STORE.set(LS,JSON.stringify(DB));return true}catch(e){toast('No se pudo guardar en este dispositivo');return false}}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
-let curDate=today(),curDay=0,cur=null,saveT=null,curView='';
+let curDate=today(),curDay=0,cur=null,saveT=null,curView='',libre=false;   /* libre: ese día no toca entrenar y no se ha abierto ninguna sesión */
 const curKey=()=>curDate+'|'+curDay;
 function loadSession(){const s=DB.sessions[curKey()];const d=DB.plan&&DB.plan.days[curDay];cur=s?JSON.parse(JSON.stringify(s)):{date:curDate,day:curDay,name:d?d.name:'',ex:{}};if(!s&&d&&d.forma==='c')cur.forma='c'}
 function ensure(id){return cur.ex[id]||(cur.ex[id]={load:'',reps:[],rir:[],notes:'',done:false,pain:false})}
@@ -1342,18 +1373,28 @@ function diaDe(f){
   const p=D.findIndex((d,i)=>d.wd<w&&!diaHecho(i,f));if(p>=0&&trainDates().length)return p;
   const s=D.findIndex(d=>d.wd>w);return s>=0?s:0;
 }
-const diaDeHoy=()=>diaDe(today());
+/* un día sin entreno se abre sin ninguna sesión marcada: se elige la que falte, la siguiente o cualquier otra */
+const esLibre=f=>!!DB.plan&&!DB.plan.days.some(d=>d.wd===wdDe(f))&&!Object.keys(DB.sessions).some(k=>DB.sessions[k].date===f&&hasData(DB.sessions[k]));
+const abreDia=f=>{curDate=f;curDay=diaDe(f);libre=esLibre(f)};
+const pendiente=(i,f)=>DB.plan.days[i].wd<wdDe(f)&&!diaHecho(i,f)&&trainDates().length>0;
 const I_CASA='<path d="M4 11l8-7 8 7"/><path d="M6.500 9.500V20h11V9.500"/>';
 const lugar=d=>d.casa?'En casa':'En el gimnasio';
 const mayus=s=>s.charAt(0).toUpperCase()+s.slice(1);
-function tabsHtml(){return DB.plan.days.map((d,i)=>{const h=diaHecho(i,curDate);return '<button data-act="dia" data-day="'+i+'" class="'+(i===curDay?'on':'')+'" aria-pressed="'+(i===curDay)+'" aria-label="'+esc(mayus(DIAN[d.wd])+', '+d.name+', '+lugar(d).toLowerCase()+(h?', hecho':''))+'"><span>'+DIAC[d.wd]+'</span>'+(h?svg(I_OK,15):d.casa?svg(I_CASA,15):'')+'</button>'}).join('')}
+function tabsHtml(){return DB.plan.days.map((d,i)=>{const h=diaHecho(i,curDate);return '<button data-act="dia" data-day="'+i+'" class="'+(i===curDay&&!libre?'on':'')+'" aria-pressed="'+(i===curDay&&!libre)+'" aria-label="'+esc(mayus(DIAN[d.wd])+', '+d.name+', '+lugar(d).toLowerCase()+(h?', hecho':''))+'"><span>'+DIAC[d.wd]+'</span>'+(h?svg(I_OK,15):d.casa?svg(I_CASA,15):'')+'</button>'}).join('')}
 function renderHoy(){
   if(!DB.plan)return;
   if(curDay>=DB.plan.days.length)curDay=0;
   const day=DB.plan.days[curDay],D=day.ex;
   const min=minutos(day,x=>rx(x,curDate).sets,DB.profile),nv=D.filter(x=>x.g).length/2;
   $('date').value=curDate;$('date').max=today();
-  $('daytabs').innerHTML=tabsHtml();
+  $('daytabs').innerHTML=tabsHtml();$('v-hoy').classList.toggle('libre',libre);
+  if(libre){
+    const p=pendiente(curDay,curDate),h=curDate===today(),dia=DIAN[day.wd];
+    $('hoy-tit').textContent=mayus(DIAN[wdDe(curDate)])+(h?': hoy no toca entrenar':': no tocaba entrenar');
+    $('hoy-sub').textContent=p?'Te falta lo del '+dia+': '+day.name+'.':'La siguiente sesión es la del '+dia+': '+day.name+'.';
+    $('exlist').innerHTML='<button class="btn'+(p?'':' sec')+'" data-act="dia" data-day="'+curDay+'">'+(p&&h?'Hacer hoy':h?'Adelantar':'Anotar')+' la del '+dia+'</button>'+(DB.plan.days.length>1?'<p class="sub">Para abrir otra, toca su día arriba.</p>':'');
+    $('fin').innerHTML='';updAlerts();return;
+  }
   $('hoy-tit').textContent=day.name;$('hoy-sub').textContent=lugar(day)+(day.forma==='c'?', en circuito':nv?', con superseries':'')+', unos '+min+' minutos';
   $('exlist').innerHTML=bloques().map(bloqueHtml).join('');
   updBar();updAlerts();
@@ -1369,7 +1410,7 @@ function updBar(){
     const N=Math.max(...D.map(x=>nSets(x,cur.ex[x.id]))),v=n===D.length?N:Array.from({length:N},(_,i)=>vueltaHecha(i)).filter(Boolean).length;
     $('hoy-n').textContent=v+' de '+N;$('barfill').style.width=v/N*100+'%';$('barfill').className=n===D.length?'g':'';$('fin').innerHTML=n===D.length?finHtml():'';return}
   $('hoy-n').textContent=n+' de '+D.length;$('barfill').style.width=(D.length?n/D.length*100:0)+'%';$('barfill').className=n===D.length?'g':'';
-  $('fin').innerHTML=n===D.length?finHtml():'';
+  $('fin').innerHTML=n===D.length?finHtml():'';if(n===D.length)nivLuego();
 }
 function finHtml(){
   const n=Object.keys(DB.sessions).length,u=DB.lastExport?dd(DB.lastExport,today()):null,cp=n>=5&&(u==null||u>30),s=DB.plan.days[(curDay+1)%DB.plan.days.length];
@@ -1379,7 +1420,7 @@ function finHtml(){
 function updAlerts(){
   let h='';const D=DB.plan.days,w=wdDe(curDate);
   if(curDate!==today())h+='<div class="alert i">Estás anotando el '+esc(larga(curDate).toLowerCase())+'. <button class="lnk" data-act="ahoy">Volver a hoy</button></div>';
-  else if(!D.some(d=>d.wd===w)&&!hasData(cur)){const d=D[diaDe(curDate)],pend=d.wd<w&&!diaHecho(D.indexOf(d),curDate)&&trainDates().length;h+=avisoH('i','Hoy no te toca entrenar. '+(pend?'Te falta lo del '+DIAN[d.wd]+': '+d.name+'.':'La siguiente sesión es el '+DIAN[d.wd]+'.'))}
+  else if(!libre&&!D.some(d=>d.wd===w)&&!hasData(cur))h+=avisoH('i','Hoy no te toca entrenar. Vas a anotar aquí la sesión del '+DIAN[D[curDay].wd]+'.');
   h+=adultoHtml()+rirCard()+phaseMsgs(curDate).map(m=>avisoH(m[0],m[1])).join('');
   /* aquí, solo lo urgente; el resto se marca con un punto en Progreso */
   h+=reviewItems().filter(i=>i.lvl==='b').slice(0,2).map(i=>avisoH(i.lvl,i.txt)).join('');
@@ -1461,8 +1502,8 @@ function repite(x){const e=ensure(x.id),n=nSets(x,e);for(let i=1;i<n;i++)if(!lle
 function cambiaDia(f){save();f();panel=null;porSerie.clear();loadSession();renderHoy()}
 function onClick(ev){
   const b=ev.target.closest('[data-act]');if(!b||!DB.plan)return;const act=b.dataset.act;
-  if(act==='dia'){cambiaDia(()=>{curDay=+b.dataset.day});return}
-  if(act==='ahoy'){cambiaDia(()=>{curDate=today();curDay=diaDeHoy()});return}
+  if(act==='dia'){const f=b.closest('#exlist');cambiaDia(()=>{curDay=+b.dataset.day;libre=false});if(f)window.scrollTo(0,0);return}
+  if(act==='ahoy'){cambiaDia(()=>abreDia(today()));return}
   if(act==='rev'){DB.plan.rev=today();persist();curView==='plan'?renderPlan():renderHoy();toast('Anotado');return}
   if(act==='rirok'){DB.cfg.rir=today();persist();updAlerts();return}
   /* botones de la pareja o del circuito: valen para todos sus ejercicios */
@@ -1517,7 +1558,7 @@ function cambioDeFecha(){
   const t=today();if(t===vistoDia)return;const era=vistoDia;vistoDia=t;
   if(!DB.plan||curDate!==era)return;
   if(hasData(cur)&&new Date().getHours()<4)return;   /* entrenando pasada la medianoche */
-  save();curDate=t;curDay=diaDeHoy();panel=null;porSerie.clear();loadSession();if(curView==='hoy')renderHoy();
+  save();abreDia(t);panel=null;porSerie.clear();loadSession();if(curView==='hoy')renderHoy();
 }
 let tInt=null,tEnd=0;
 function startTimer(sec,label){tEnd=Date.now()+sec*1000;$('tlabel').textContent=label;$('timer').classList.add('on');document.body.classList.add('contando');$('timer').classList.remove('end');clearInterval(tInt);tInt=setInterval(tick,250);tick()}
@@ -1571,7 +1612,7 @@ function onPlan(ev){
     const e=E[x.id],d=document.createElement('div');d.className='caja como'+(b.classList.contains('pj1')?' cpj':'');
     d.innerHTML=comoHtml(e,corto(e)===e.n?'':e.n)+'<button class="btn sec bajo" data-act="irej" data-day="'+b.dataset.day+'" data-ix="'+b.dataset.ix+'">Abrir en Hoy</button>';b.after(d);
   }
-  else if(a==='irej'){const k=+b.dataset.day,ix=+b.dataset.ix,d=DB.plan.days[k];if(!d||!d.ex[ix])return;save();curDate=today();curDay=k;loadSession();panel=null;show('hoy');const c=document.querySelector('#exlist [data-ix="'+ix+'"]:not(button)');if(c)window.scrollTo(0,Math.max(0,c.getBoundingClientRect().top+scrollY-$('nav').offsetHeight-8))}
+  else if(a==='irej'){const k=+b.dataset.day,ix=+b.dataset.ix,d=DB.plan.days[k];if(!d||!d.ex[ix])return;save();curDate=today();curDay=k;libre=false;loadSession();panel=null;show('hoy');const c=document.querySelector('#exlist [data-ix="'+ix+'"]:not(button)');if(c)window.scrollTo(0,Math.max(0,c.getBoundingClientRect().top+scrollY-$('nav').offsetHeight-8))}
   else onClick(ev);
 }
 function why(P,plan){
@@ -1658,7 +1699,7 @@ function renderProg(){
     if(O.length)h+='<section class="card lst"><h2>Lo demás</h2>'+(ejTodos?O:O.slice(0,5)).map(z=>{const e=E[z.id],P=z.P.slice(-12),u=e.u==='kg'?' kg':e.u==='s'?' s':' rep.';return '<button class="fila" data-ej="'+z.id+'"><span class="fi">'+esc(corto(e))+'</span><span class="fd">'+dec(r1(P[0].v))+' → <b>'+dec(r1(P[P.length-1].v))+u+'</b></span></button>'}).join('')+(O.length>5?'<button class="lnk" data-ej="*">'+(ejTodos?'Ver menos':'Ver los '+O.length)+'</button>':'')+'</section>';
     $('ejs').innerHTML=h;
   }
-  renderWeek();renderCal();
+  renderNiv();renderMarc();renderWeek();renderCal();
   /* peso y medidas: fuera si se han ocultado */
   const oc=sinNum();['d-peso','d-med'].forEach(i=>$(i).style.display=oc?'none':'');renderGrasa();
   if(oc){['wchart','wtable','mtable'].forEach(i=>$(i).innerHTML='');return}
@@ -1865,6 +1906,338 @@ const visor=(()=>{
   $('grasa').addEventListener('keydown',e=>{const f=fig(e);if(f&&e.key==='Enter'){e.preventDefault();abre(f)}});
   return{get on(){return on},cierra,estado:()=>({s,s0,x,y,w,h,W,H})};
 })();
+/* ============ NIVELES DE FUERZA (solo adultos) ============
+   Nivel general (1 a 5): máximo estimado de press de banca ÷ peso, frente a adultos sanos de su edad y sexo.
+   Subnivel (Teseo 1, 2, 3…): cada +4 % de mejora media en los ejercicios grandes desde que se llegó al nivel general. Sin tope.
+   DB.niv = {g:{n,s,m0,d} lo conseguido, h:[{n,s,d,m,t,v}] historia, x lista de nombres si no se indicó el sexo, oc oculto}
+   Lo conseguido no se pierde. Los nombres no se guardan */
+const NIV=[
+ ['Voluntad','En press de banca, por debajo de la media de los adultos sanos de tu edad. Ahora cuenta la voluntad de empezar.'],
+ ['Constancia','En press de banca, por encima de la media de los adultos sanos de tu edad. Ahora se trata de no fallar.'],
+ ['Sacrificio','En press de banca, más que 8 de cada 10 adultos sanos de tu edad. A partir de aquí, cada kilo cuesta más.'],
+ ['Esfuerzo','En press de banca, muy por encima de casi todos los adultos sanos de tu edad. Se llega con años de trabajo.'],
+ ['Excelencia','En press de banca, una fuerza excepcional para tu edad. Muy poca gente llega.']];
+const HEROES={
+ h:[['Teseo','De joven levantó la roca bajo la que su padre había escondido una espada, y así empezó su camino. Después venció al Minotauro.'],
+  ['Ulises','Tardó diez años en volver de Troya y nunca dejó de intentarlo. Al llegar, solo él pudo tensar su arco.'],
+  ['Aquiles','El mejor guerrero griego. Eligió luchar en Troya sabiendo lo que le costaría, y nadie más podía manejar su lanza.'],
+  ['Heracles','Superó doce trabajos imposibles, uno detrás de otro. Al final, los dioses lo recibieron en el Olimpo.']],
+ m:[['Cirene','No quiso la vida que esperaban de ella: prefirió cazar en los montes y se enfrentó a un león sin armas.'],
+  ['Psique','Era mortal y Afrodita le puso cuatro pruebas imposibles. Flaqueó, pero siguió, bajó al inframundo y volvió. Al final, los dioses la hicieron inmortal.'],
+  ['Pentesilea','Reina de las amazonas e hija de Ares. Lo dio todo en Troya y se enfrentó al mismísimo Aquiles.'],
+  ['Atalanta','Abandonada al nacer, la crio una osa. Corría más que nadie, venció a Peleo en la lucha y fue la primera en herir al jabalí de Calidón.']]};
+const DIOSES={
+ h:[['Hermes','Agilidad','Mensajero de los dioses, el más rápido del Olimpo.'],
+  ['Hefesto','Trabajo','Herrero de los dioses. Forjó las armas de Aquiles.'],
+  ['Ares','Coraje','Dios de la guerra. Se lanzaba a la pelea antes que nadie.'],
+  ['Poseidón','Potencia','Señor del mar. Con su tridente hacía temblar la tierra.'],
+  ['Zeus','Mando','Rey de los dioses. Venció a los titanes.']],
+ m:[['Artemisa','Agilidad','Diosa de la caza. Recorría los montes con su arco.'],
+  ['Deméter','Perseverancia','Diosa de las cosechas. Buscó a su hija por toda la tierra sin descanso.'],
+  ['Hestia','Calma','Diosa del hogar. Cuidaba el fuego del Olimpo.'],
+  ['Atenea','Inteligencia','Diosa de la sabiduría y de la estrategia. Nació ya armada.'],
+  ['Hera','Mando','Reina de los dioses. Hasta Zeus temía su enfado.']]};
+const NIVP=4;   /* % de mejora por subnivel */
+/* press de banca (máximo ÷ peso), media y desviación por edad: adultos sanos de un estudio con licencia CC BY-NC-ND 4.0 (ver Licencias).
+   Cortes, criterio de la app: la media, y la media más 1, 2,5 y 4 desviaciones. De 18 a 23 años se usan los valores de 24 a 39 */
+const NIVT={h:[[18,.95,.22],[40,.86,.18],[50,.77,.17],[60,.70,.13]],m:[[18,.58,.14],[40,.54,.13],[50,.49,.12],[60,.46,.09]]};
+const nivCortes=(sx,e)=>{const t=NIVT[sx].filter(x=>e>=x[0]).pop();return[0,t[1],t[1]+t[2],t[1]+2.5*t[2],t[1]+4*t[2]]};
+/* ejercicios en los que, además del peso anotado, se mueve parte del cuerpo: sin contarlo, pasar de 5 a 10 kg parecería el doble de fuerza */
+const NIVC={fl_mochila:45,dom_lastre:70,sent_goblet:50,bulgara_db:50,rdl_db:35,hip_db:35,hip_barra:35};
+const mediana=L=>{const s=L.slice().sort((a,b)=>a-b),k=s.length>>1;return s.length%2?s[k]:(s[k-1]+s[k])/2};
+const nivOn=()=>adult()&&!cObj(DB.niv).oc;
+const nivX=()=>(DB.profile&&DB.profile.sex)||cObj(DB.niv).x||'';
+const dios=(s,x)=>DIOSES[x][Math.min(s,5)-1];
+const nivNom=(n,s,x)=>{x=x||nivX()||'h';return n<4?HEROES[x][n][0]+' '+s:dios(s,x)[0]+(s>5?' '+(s-4):'')};
+const nivGral=(n,x)=>n<4?HEROES[x||nivX()||'h'][n][0]:'Olimpo',nivA=n=>n<4?'a '+nivGral(n):'al Olimpo';
+const nivVal=(n,s)=>n<4?NIV[n][0]:dios(s,nivX()||'h')[1],nivMito=(n,s)=>n<4?HEROES[nivX()||'h'][n][1]:dios(s,nivX()||'h')[2];
+/* fuerza estimada de una serie. Con su peso, hasta 12 repeticiones; con el del cuerpo, hasta 30. Sin RIR no cuenta */
+function nivSerie(id,c,i){
+  const e=E[id],r=num((c.reps||[])[i]),q=num((c.rir||[])[i]);if(!(r>0)||q==null||q<0||q>4)return null;
+  if(e.u==='bw')return r>30?null:1+(r+q)/30;
+  if(e.u!=='kg'||r>12)return null;const kg=num(pesoDe(c,i));return kg>0?(kg+(NIVC[id]||0))*(1+(r+q)/30):null;
+}
+/* mejor valor de cada semana en un ejercicio */
+function nivSemanas(id,f){
+  const W={},t=today();
+  Object.keys(DB.sessions).forEach(k=>{const s=DB.sessions[k],c=s.ex&&s.ex[id];if(!c||c.pain||s.date>t||(s.date===t&&!c.done))return;
+    (c.reps||[]).forEach((_,i)=>{const v=f(id,c,i),m=mondayOf(s.date);if(v!=null&&!(W[m]>=v))W[m]=v})});
+  return Object.keys(W).sort().map(m=>({m,v:W[m]}));
+}
+/* mejora media, encadenada semana a semana: cambiar de ejercicio ni suma ni resta.
+   Cada ejercicio cuenta desde su cuarta semana y con la semana del medio de las tres últimas, para que ni las primeras cargas de tanteo ni un día suelto muevan el nivel */
+function nivMejora(){
+  const S=[],T=new Set();
+  Object.keys(E).filter(id=>E[id].t==='c'&&(E[id].u==='kg'||E[id].u==='bw')).forEach(id=>{const L=nivSemanas(id,nivSerie);L.forEach(x=>T.add(x.m));
+    if(L.length>=3)S.push({id,p:L.map((x,k)=>k<2?null:{m:x.m,v:mediana([L[k-2].v,L[k-1].v,x.v])}).filter(Boolean)})});
+  const sem=[...T].sort(),serie=[];let I=0;
+  sem.forEach(m=>{
+    const de=addDays(m,-28),act=S.filter(s=>s.p.some(x=>x.m<=m&&x.m>=de)).length;if(!act)return;
+    let z=0;S.forEach(s=>{const k=s.p.findIndex(x=>x.m===m);if(k>0)z+=Math.log(s.p[k].v/s.p[k-1].v)});I+=z/act;serie.push({m,I})});
+  const ej=S.map(s=>[s.id,Math.round((s.p[s.p.length-1].v/s.p[0].v-1)*1000)/10]).sort((a,b)=>b[1]-a[1]);
+  return{serie,sem:sem.length,ok:S.length>0,m:Math.floor((Math.exp(I)-1)*1000+1e-6)/10,ej};
+}
+/* series que no cuentan por no llevar RIR */
+function nivSinRir(){let n=0;const de=addDays(today(),-28);Object.keys(DB.sessions).forEach(k=>{const s=DB.sessions[k];if(s.date<de)return;Object.keys(s.ex).forEach(id=>{const e=E[id],c=s.ex[id];if(e&&e.t==='c'&&e.u!=='goma')(c.reps||[]).forEach((r,i)=>{if(num(r)>0&&!lleno((c.rir||[])[i]))n++})})});return n}
+/* peso para el nivel general: la media semanal más alta de los últimos seis meses. Así, adelgazar no sube de nivel */
+function nivPeso(){const de=addDays(today(),-182),L=weeklyMeans().filter(w=>w.mon<=today()),S=L.filter(w=>w.n>=2&&w.mon>=de);return S.length?Math.max(...S.map(w=>w.mean)):L.length?L[L.length-1].mean:null}
+/* banca para situarse: valen las series sin RIR (como RIR 0), con RIR alto (como 3) y largas (como 12), que dan menos fuerza de la real. Con mancuernas se cuentan las dos, que también es algo menos que con barra */
+const nivBanca=(id,c,i)=>{const r=num((c.reps||[])[i]),q=num((c.rir||[])[i]),kg=num(pesoDe(c,i));return r>0&&kg>0?kg*(id==='plano_db'?2:1)*(1+(Math.min(r,12)+(q==null||q<0?0:Math.min(q,3)))/30):null};
+const a8=x=>x/(1+10/30);   /* de máximo estimado a kilos para 8 repeticiones con RIR 2 */
+/* nivel general, o por qué no se puede comparar */
+function nivGen(){
+  const P=DB.profile;if(P.sal)return{no:'salud'};if(sinNum())return{no:'oculto'};
+  const b=nivSemanas('banca',nivBanca),d=nivSemanas('plano_db',nivBanca),L=b.length?b:d,id=b.length?'banca':'plano_db';
+  if(!L.length){const en=i=>!!DB.plan&&DB.plan.days.some(z=>z.ex.some(x=>x.id===i)),pb=en('banca');return{no:'banca',plan:pb||en('plano_db'),id:pb?'banca':'plano_db'}}
+  if(!P.sex)return{no:'sexo'};const w=nivPeso();if(!(w>0))return{no:'peso'};
+  const K=nivCortes(P.sex,P.age),rm=mediana(L.slice(-3).map(x=>x.v)),r=rm/w,q=id==='banca'?1:2;let n=0;K.forEach((k,i)=>{if(r>=k-1e-9)n=i});
+  return{n,r,rm,w,K,id,sem:L.length,ya:Math.floor(a8(rm)/q*2+1e-6)/2,kg:K.map(k=>Math.ceil(a8(k*w)/q*2-1e-6)/2)};
+}
+/* dónde está ahora */
+function nivEst(){
+  const g=cObj(DB.niv).g,M=nivMejora(),G=nivGen(),firme=!G.no&&G.sem>=2;
+  if(!g){
+    /* se sitúa con dos semanas; si en el plan hay press de banca y aún no hay dos, se espera un poco más */
+    const espera=G.no==='banca'?G.plan&&M.sem<3:!G.no&&!firme&&M.sem<4;
+    if(!nivX()||M.sem<2||espera)return{ok:false,M,G};
+    return{ok:true,M,G,n:firme?G.n:0,s:1+Math.max(0,Math.floor(M.m/NIVP+1e-6)),m0:0,p:M.m};
+  }
+  if(firme&&G.n>g.n)return{ok:true,M,G,n:G.n,s:1,m0:M.m,p:0};
+  const p=((100+M.m)/(100+g.m0)-1)*100;
+  return{ok:true,M,G,n:g.n,s:Math.max(g.s,1+Math.floor(p/NIVP+1e-6)),m0:g.m0,p};
+}
+const nivBarra=n=>{
+  let s='<svg class="barra" viewBox="0 0 300 84" width="100%" aria-hidden="true"><rect class="eje" x="0" y="38" width="300" height="8" rx="4"/>';
+  for(let i=0;i<NIV.length;i++){const h=80-i*9,c=i<n?'ya':i===n?'es':'no';[188+i*19,98-i*19].forEach(x=>{s+='<rect class="'+c+'" x="'+x+'" y="'+(42-h/2)+'" width="14" height="'+h+'" rx="4"/>'})}
+  return s+'</svg>';
+};
+const NIVNO={
+ salud:'Como has marcado una enfermedad, una lesión o un embarazo, la app no te compara con nadie: tu nivel cuenta solo tu mejora.',
+ oculto:'Tu nivel cuenta solo tu mejora.',
+ banca:'Tu nivel cuenta tu mejora. Para situarte entre los cinco hace falta press de banca con barra o press plano con mancuernas: los kilos de una máquina no valen para comparar.',
+ sexo:'Tu nivel cuenta tu mejora. Para situarte entre los cinco, indica tu sexo en Perfil: las tablas son distintas.',
+ peso:'Tu nivel cuenta tu mejora. Para situarte entre los cinco falta apuntar tu peso, aquí en Progreso.'};
+let nivAb={},nivLista='';
+function renderNiv(){
+  const el=$('niveles');if(!el)return;if(!adult()){el.innerHTML='';return}
+  const D=cObj(DB.niv);el.querySelectorAll('details[data-k]').forEach(x=>nivAb[x.dataset.k]=x.open);
+  if(D.oc){el.innerHTML='<button class="lnk" data-niv="ver">Mostrar mi nivel de fuerza</button>';return}
+  const R=nivEst(),G=R.G,M=R.M,x0=nivX(),f1=v=>dec(v.toFixed(1)),ab=k=>nivAb[k]?' open':'';
+  const barraN=(p,a,b)=>'<div><div class="bar alta"><i style="width:'+Math.max(0,Math.min(100,p)).toFixed(1)+'%"></i></div><div class="ext2"><span>'+a+'</span><span>'+b+'</span></div></div>';
+  const elegir='<p>¿Qué nombres prefieres para los niveles?</p><div class="chips"><button class="chip" data-niv="xh">De hombre</button><button class="chip" data-niv="xm">De mujer</button></div>';
+  let h='<section class="card niv">';
+  if(!R.ok){
+    h+='<h2>Tu nivel de fuerza</h2>'+(x0?'':elegir)+(M.sem<2?'<p>Saldrá cuando hayas entrenado dos semanas distintas, anotando repeticiones y RIR en los ejercicios grandes. Llevas '+M.sem+' de 2.</p>':x0?'<p>Saldrá con dos semanas de '+(G.id==='plano_db'?'press plano con mancuernas':'press de banca')+'. Llevas '+(G.sem||0)+' de 2.</p>':'');
+    const n=nivSinRir();if(n)h+='<p class="sub">En las últimas cuatro semanas hay '+n+(n===1?' serie':' series')+' sin RIR, que no '+(n===1?'cuenta':'cuentan')+'.</p>';
+  }else{
+    const q=R.p-(R.s-1)*NIVP,pp=Math.floor(Math.abs(R.p)*10+1e-6)/10,cmp=!G.no&&(G.sem>=2),des=R.m0?'que llegaste '+nivA(R.n):'el principio';
+    h+='<div class="nh"><div><span class="sub">Tu nivel de fuerza</span><b class="nn">'+nivNom(R.n,R.s)+'</b><span class="sub">'+nivVal(R.n,R.s)+'</span></div>'+(cmp||R.n?'<span class="nd">'+(R.n+1)+' de '+NIV.length+'</span>':'')+'</div>'+nivBarra(R.n)
+      +'<p>'+(cmp||R.n?NIV[R.n][1]:NIVNO[G.no]||'Tu nivel cuenta tu mejora. Con dos semanas de press de banca, la app podrá situarte entre los cinco.')+'</p>'
+      +'<h3>Tu mejora</h3>'+barraN(q/NIVP*100,nivNom(R.n,R.s),nivNom(R.n,R.s+1))
+      +'<p>'+(!M.ok?'Se empieza a medir cuando lleves cuatro semanas con el mismo ejercicio.':(R.p<0?'Ahora estás un <b>'+f1(pp)+' %</b> por debajo de '+(R.m0?'cuando llegaste '+nivA(R.n):'el principio')+'.':'Has mejorado un <b>'+f1(pp)+' %</b> de media desde '+des+'.')+(q<0?' Lo conseguido no se pierde.':''))+' Con un '+R.s*NIVP+' % pasas a '+nivNom(R.n,R.s+1)+'.</p>';
+    if(cmp&&R.n<4)h+='<h3>Para llegar '+nivA(R.n+1)+'</h3>'+barraN((G.r-G.K[R.n])/(G.K[R.n+1]-G.K[R.n])*100,'Ahora, '+dec(G.ya)+' kg',dec(G.kg[R.n+1])+' kg')+'<p class="sub">'+(G.id==='banca'?'Press de banca':'Press plano, kilos de cada mancuerna')+': 8 repeticiones con RIR 2.</p>';
+  }
+  /* los cinco niveles, con su significado y su mito */
+  const x=nivLista||x0||'h',mia=x===(x0||'h'),L0=cArr(D.h,200),Y={h:['hombres','un dios'],m:['mujeres','una diosa']}[x];
+  h+='</section><details class="card" data-k="los"'+ab('los')+'><summary>Los cinco niveles</summary><div><p class="sub">Toca uno para ver qué significa. Son personajes de la mitología griega.</p>'
+   +'<div class="chips">'+[['h','Hombres'],['m','Mujeres']].map(z=>'<button class="chip'+(x===z[0]?' on':'')+'" aria-pressed="'+(x===z[0])+'" data-nl="'+z[0]+'">'+z[1]+'</button>').join('')+'</div><div class="cinco">'
+   +NIV.map((V,i)=>{const L=mia?L0.map((z,j)=>[z,j]).filter(z=>z[0].n===i):[],k=R.ok&&mia?i===R.n?' es':i<R.n?' ya':'':'';
+     return '<details class="nv'+k+'" data-k="nv'+i+'"'+ab('nv'+i)+'><summary><i class="ds">'+(i+1)+'</i><span class="fi">'+nivGral(i,x)+'<span class="sub">'+V[0]+'</span></span>'+(!G.no&&mia?'<span class="mas">'+(i?dec(G.kg[i])+' kg':'Inicio')+'</span>':'')+'</summary><div>'
+      +(i<4?'<p>'+HEROES[x][i][1]+'</p>':'<p>Cada subnivel es '+Y[1]+':</p><ul class="pl">'+DIOSES[x].map(d=>'<li><b>'+d[0]+', '+d[1].toLowerCase()+'.</b> '+d[2]+'</li>').join('')+'</ul>')
+      +'<p class="sub">'+V[1]+'</p>'+(L.length?'<div class="chips">'+L.map(([z,j])=>'<button class="chip" data-nv="'+j+'">'+nivNom(z.n,z.s)+', '+corta(z.d)+'</button>').join('')+'</div>':'')+'</div></details>'}).join('')+'</div>'
+   +(!G.no&&mia?'<p class="sub">Los kilos son de '+(G.id==='banca'?'press de banca':'cada mancuerna en press plano')+', 8 repeticiones con RIR 2.</p>':'')
+   +'<h3>Cómo se calcula</h3><ul class="pl"><li><b>Nivel general:</b> tu máximo estimado en press de banca, dividido por tu peso y comparado con adultos sanos de tu edad y tu sexo. No hace falta que pruebes el máximo.</li><li><b>Subniveles:</b> uno por cada '+NIVP+' % de mejora media en los ejercicios grandes. No tienen tope y, al cambiar de nivel general, se vuelve a empezar en 1.</li><li>Cuentan las series con RIR de 0 a 4 y sin dolor. Las gomas no cuentan, porque no tienen kilos.</li><li>Lo conseguido no se pierde, aunque pares unas semanas. Cambiar de ejercicio tampoco te baja.</li><li>Los cortes de cada nivel y el '+NIVP+' % son criterio de la app.</li></ul>'
+   +'<button class="lnk" data-niv="oculta">Ocultar los niveles</button></div></details>';
+  el.innerHTML=h;
+  if(nivNuevo(R))nivLuego();
+}
+/* pantalla completa al empezar y al subir */
+let subeOn=false,subeVuelve=null,nivTm=null;
+function nivVer(i){
+  const H=cArr(cObj(DB.niv).h,200),f=H[i];if(!f)return;const V=$('sube'),sub=i>0&&H[i-1].n===f.n;subeVuelve=document.activeElement;subeOn=true;
+  V.innerHTML='<div><span>'+(i?'Has subido de nivel':'Tu nivel de fuerza')+'</span><b class="nn'+(nivNom(f.n,f.s).length>9?' lar':'')+'">'+nivNom(f.n,f.s)+'</b><em>'+nivVal(f.n,f.s)+'</em></div>'+nivBarra(f.n)
+   +'<div>'+(sub?(f.n===4?'<p class="mito">'+nivMito(4,f.s)+'</p>':'')+'<p>Has mejorado un <b>'+dec(f.m.toFixed(1))+' %</b> de media desde que empezaste.</p>'+(f.v||[]).map(v=>'<div class="su"><span>'+esc(corto(E[v[0]]))+'</span><b>+'+dec(v[1])+' %</b></div>').join('')
+     :(f.t||f.n?'<p>'+NIV[f.n][1]+'</p>':'<p>Es el punto de partida. A partir de ahora, cada '+NIVP+' % que mejores te sube un escalón.</p>')+'<p class="mito">'+nivMito(f.n,f.s)+'</p>')+'</div><button class="btn" data-niv="cierra">Seguir</button>';
+  V.hidden=false;document.documentElement.classList.add('visor');V.querySelector('.btn').focus({preventScroll:true});
+}
+function nivCierra(){if(!subeOn)return;subeOn=false;$('sube').hidden=true;document.documentElement.classList.remove('visor');if(subeVuelve&&subeVuelve.isConnected&&subeVuelve.focus)subeVuelve.focus({preventScroll:true})}
+const nivNuevo=R=>{const g=cObj(DB.niv).g;return R.ok&&(!g||R.n>g.n||(R.n===g.n&&R.s>g.s))};
+const nivLuego=()=>{clearTimeout(nivTm);nivTm=setTimeout(nivMira,600)};
+/* apunta lo conseguido y lo enseña una vez */
+function nivMira(){
+  if(!DB.plan||!aceptado()||!nivOn()||subeOn||visor.on||!['hoy','prog'].includes(curView))return;
+  const R=nivEst();if(!nivNuevo(R))return;const D=isObj(DB.niv)?DB.niv:(DB.niv={}),t=today();
+  D.g={n:R.n,s:R.s,m0:R.m0,d:t};D.h=cArr(D.h,199);D.h.push({n:R.n,s:R.s,d:t,m:R.M.m,t:!R.G.no&&R.G.sem>=2?1:0,v:R.M.ej.filter(v=>v[1]>=1).slice(0,3)});
+  if(!persist())return;updTop();if(curView==='prog')renderNiv();nivVer(D.h.length-1);
+}
+function onNiv(ev){
+  const b=ev.target.closest('button');if(!b)return;const D=isObj(DB.niv)?DB.niv:(DB.niv={}),a=b.dataset.niv;
+  if(b.dataset.nv!=null){nivVer(+b.dataset.nv);return}
+  if(b.dataset.nl){nivLista=b.dataset.nl;renderNiv();return}
+  if(a==='cierra'){nivCierra();return}
+  if(a==='xh'||a==='xm')D.x=a[1];else if(a==='oculta'){D.oc=true;nivAb={}}else if(a==='ver')delete D.oc;else return;
+  persist();renderNiv();updTop();if(a==='oculta')toast('Niveles ocultos. Puedes volver a mostrarlos aquí');
+}
+/* etiqueta de la cabecera */
+function nivEtiq(){if(!DB.plan||!nivOn())return '';const g=cObj(DB.niv).g;return '<button id="pNiv"'+(g?'':' class="pend"')+'>'+(g?'Nivel '+esc(nivNom(g.n,g.s)):'Nivel pendiente')+'</button>'}
+function cleanNiv(o){
+  o=cObj(o);const N=(v,a,b)=>{const x=cNum(v,a,b);return x==null?null:Math.floor(x)},uno=z=>{if(!isObj(z)||!okDate(z.d))return null;const n=N(z.n,0,4),s=N(z.s,1,999);return n==null||s==null?null:{n,s,d:z.d}},r={};
+  const g=uno(o.g),m0=g&&cNum(o.g.m0,-90,1000);if(g){g.m0=m0||0;r.g=g}
+  const h=cArr(o.h,200).map(z=>{const a=uno(z);if(!a)return null;a.m=cNum(z.m,-90,1000)||0;a.t=z.t===1?1:0;a.v=cArr(z.v,3).filter(v=>Array.isArray(v)&&exOk(v[0])&&cNum(v[1],0,1000)!=null).map(v=>[v[0],cNum(v[1],0,1000)]);return a}).filter(Boolean);if(h.length)r.h=h;
+  if(o.x==='h'||o.x==='m')r.x=o.x;if(o.oc===true)r.oc=true;return r;
+}
+/* ============ MARCADOR (voluntario) ============
+   La app no se conecta: el botón abre la página del marcador (MARCADOR) y le pasa tres letras y los puntos detrás de la almohadilla.
+   MARCADOR='' lo esconde; 'muestra' abre una página de prueba dentro de la app.
+   Los grupos, los códigos y la tarjeta están en 06f_grupos.js, que se copia de marcador/app/grupos.js al montar.
+   Puntúan solo las series y las repeticiones que marca el plan: las de más no suman. Menores y casilla de salud: sin fuerza, mejora ni kilos */
+const marcOn=()=>!!MARCADOR&&!!DB.plan;
+const marcTodo=()=>adult()&&!DB.profile.sal;
+/* ejercicios en los que se apunta el peso de una mano y se mueven dos */
+const MARC2=['plano_db','incl_db','remo_db','pajaros','pajaros_bot','militar_db','lat_raise','lat_bot','curl_db','bulgara_db','gem_pie_db'];
+const marcManos=id=>MARC2.includes(id)||(id==='rdl_db'&&(DB.plan.days.some(d=>!d.casa)||(DB.profile.kit||[]).includes('db')))?2:1;
+/* series, repeticiones y kilos de una sesión, hasta lo que marca el plan */
+function marcSesion(s){
+  const r={se:0,re:0,kg:0},P=DB.plan.days[s.day];
+  Object.keys(s.ex).forEach(id=>{const e=E[id],c=s.ex[id];if(!e)return;
+    const x=P&&P.ex.find(z=>z.id===id),max=x?rx(x,s.date).sets:4,tope=x?repHi(x.r):15;let n=0;
+    (c.reps||[]).forEach((v,i)=>{v=num(v);if(!(v>0)||n>=max)return;n++;r.se++;if(e.u==='s')return;const q=Math.min(v,tope);r.re+=q;if(e.u==='kg'){const kg=num(pesoDe(c,i));if(kg>0&&kg<1000)r.kg+=kg*q*marcManos(id)}})});
+  return r;
+}
+/* sesiones previstas en una semana. La primera cuenta desde el día en que se empezó; con «hoy», solo las que ya tocaban */
+function marcPrev(l,ini,hoy){
+  const d0=ini>l?dd(l,ini):0,d1=hoy&&hoy<addDays(l,6)?dd(l,hoy):6;return DB.plan.days.filter(d=>d.wd>=d0&&d.wd<=d1).length;
+}
+const marcIni=()=>{const f=Object.keys(DB.sessions).map(k=>DB.sessions[k]).filter(hasData).map(s=>s.date).sort()[0],c=DB.plan.created||today();return f&&f<c?f:c};
+function marcSemana(l){
+  const S=sessionsBetween(l,addDays(l,6)),p0=marcPrev(l,marcIni());if(!p0&&!S.length)return null;
+  const T=S.map(marcSesion).reduce((a,b)=>({se:a.se+b.se,re:a.re+b.re,kg:a.kg+b.kg}),{se:0,re:0,kg:0}),p=Math.min(7,Math.max(1,p0));
+  return[Math.min(S.length,p),p,Math.min(400,T.se),Math.min(9000,Math.round(T.re)),marcTodo()?Math.min(400000,Math.round(T.kg)):null];
+}
+/* mes: las semanas que empiezan en él */
+function marcMes(m){
+  const ini=marcIni(),hoy=today();let l=mondayOf(m+'-01');if(l<m+'-01')l=addDays(l,7);let h=0,p=0;
+  for(;l.slice(0,7)===m&&l<=hoy;l=addDays(l,7)){if(addDays(l,6)<ini)continue;const n=sessionsBetween(l,addDays(l,6)).length,q=marcPrev(l,ini,hoy);const w=Math.max(q,Math.min(n,marcPrev(l,ini)));h+=Math.min(n,w);p+=w}
+  if(!p)return null;let me=null;
+  if(marcTodo()){const M=nivMejora();if(M.ok){const a=M.serie.filter(x=>x.m.slice(0,7)<m).pop(),b=M.serie.filter(x=>x.m.slice(0,7)<=m).pop();if(b&&b.m.slice(0,7)===m)me=Math.min(60,Math.max(0,Math.round((Math.exp(b.I-(a?a.I:0))-1)*1000)/10))}}
+  return[h,p,me];
+}
+function marcPuntos(){
+  const l=mondayOf(today()),a=addDays(l,-7),m=l.slice(0,7),n=addDays(m+'-01',-1).slice(0,7),o={s:{},m:{},f:null};
+  [l,a].forEach(x=>{const v=marcSemana(x);if(v)o.s[x]=v});[m,n].forEach(x=>{const v=marcMes(x);if(v)o.m[x]=v});
+  if(marcTodo()&&nivOn()){const G=nivGen(),g=cObj(DB.niv).g;if(!G.no&&G.sem>=2&&g){const r=Math.round(100*G.r/G.K[1]);if(r>=10&&r<=500)o.f=[r,g.n,Math.min(999,g.s),nivX()==='m'?'m':'h']}}
+  return o;
+}
+const MERR='err',marcMenor=()=>!adult();
+const marcCompite=()=>'constancia'+(marcTodo()?', fuerza, mejora, kilos, series y repeticiones':', series y repeticiones');
+/* versión de prueba: en Android, el marcador se cierra cuando caduca */
+const marcVale=()=>NAT&&CADUCA?CADUCA:'';
+const marcFin=()=>'Esta versión de prueba terminó el '+cadTxt()+'. Para volver a competir, instala la nueva: conserva todos tus datos.';
+function marcFilas(){
+  const o=marcPuntos(),l=mondayOf(today()),w=o.s[l]||o.s[addDays(l,-7)],m=o.m[l.slice(0,7)],F=[],ss=v=>v[0]+' de '+v[1]+(v[1]===1?' sesión':' sesiones');
+  if(w){F.push([o.s[l]?'Esta semana':'Semana pasada',ss(w)]);F.push(['Series y repeticiones',mil(w[2])+' y '+mil(w[3])]);if(w[4]!=null)F.push(['Kilos',mil(w[4])])}
+  if(m){F.push(['Este mes',ss(m)]);if(m[2]!=null)F.push(['Mejora del mes',dec(m[2])+' %'])}
+  if(o.f)F.push(['Fuerza',String(o.f[0])+', '+nivNom(o.f[1],o.f[2],o.f[3])]);return F;
+}
+const marcNota=()=>'Se abre la página del marcador. También van los puntos de la semana y del mes pasados. No se envían tu nombre, tu edad, tu peso ni el nombre del grupo. Las series y repeticiones por encima de tu plan no puntúan.'+(marcTodo()?'':marcMenor()?' Los menores no salen en fuerza, mejora ni kilos.':' Como has marcado la casilla de salud, no sales en fuerza, mejora ni kilos.');
+function marcManda(t){if(NAT){if(!NAT.enviar||!NAT.enviar(t))toast('No se ha podido abrir otra app');return}marcWeb(t)}
+/* ============ GRUPOS DEL MARCADOR (el mismo archivo en «Mi plan» y en «Mi entreno») ============
+   DB.marc = {i letras, k llave al azar que demuestra que esas letras son tuyas, gs:[{c código, n nombre, d llave de quien creó el grupo}]}
+   El código (12 símbolos) lo genera la app sin internet: 11 salen de la llave d y el último los comprueba, así que una letra mal copiada se nota.
+   El nombre del grupo no se manda al servidor: solo lo saben los móviles y el mensaje de invitación.
+   Cada app pone lo suyo: marcOn, marcPuntos, marcFilas, marcCompite, marcNota, marcMenor, marcVale, marcManda y MERR */
+/* funciones y no constantes: los datos se limpian al arrancar, antes de que se lean las constantes de más abajo */
+function marcABC(){return'23456789ABCDEFGHJKMNPQRSTUVWXYZ'}
+function marcMax(){return 5}
+const marcLlave=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function marcBien(c){
+  if(typeof c!=='string'||c.length!==12)return false;
+  const A=marcABC();let s=0;for(let i=0;i<12;i++){const v=A.indexOf(c[i]);if(v<0)return false;if(i<11)s+=(i+1)*v;else if(s%31!==v)return false}return true;
+}
+const marcVe=c=>c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8);
+function marcNom(t){return[...String(t).normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029<>"'&`«»]/g,' ').replace(/\s+/g,' ').trim()].slice(0,24).join('').trim()}
+async function marcCodigo(d){
+  const A=marcABC(),h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('grupo:'+d)));let c='',s=0;
+  for(let i=0;i<11;i++){const v=(h[2*i]*256+h[2*i+1])%31;c+=A[v];s+=(i+1)*v}return c+A[s%31];
+}
+/* saca el código, y el nombre si está, de lo que se pegue: el mensaje entero o solo el código */
+function marcSaca(t){
+  t=String(t).slice(0,3000);const T=t.toUpperCase();let c=null;
+  for(const m of T.matchAll(/(?:^|[^0-9A-Z])([0-9A-Z]{4})\s?[-–—]\s?([0-9A-Z]{4})\s?[-–—]\s?([0-9A-Z]{4})(?![0-9A-Z])/g)){const x=m[1]+m[2]+m[3];if(marcBien(x)){c=x;break}}
+  if(!c){const x=T.replace(/[^0-9A-Z]/g,'');if(marcBien(x))c=x}
+  if(!c)return null;const n=t.match(/«([^«»\n]{1,60})»/);return{c,n:n?marcNom(n[1]):''};
+}
+const marcTexto=g=>'Te invito a mi grupo «'+g.n+'» en el marcador de Mi plan.\n\n1. En la app, abre Progreso y toca Marcador.\n2. Pulsa «Unirme a un grupo» y pega este mensaje entero.\n\nCódigo: '+marcVe(g.c)+'\n\nSi todavía no tienes la app, pídemela.';
+function limpiaMarc(o){
+  if(!o||typeof o!=='object'||typeof o.i!=='string'||!/^[A-ZÑ0-9]{3}$/.test(o.i)||typeof o.k!=='string'||!/^[0-9a-f]{32}$/.test(o.k))return null;
+  const gs=[];(Array.isArray(o.gs)?o.gs:[]).slice(0,50).forEach(g=>{
+    if(!g||typeof g!=='object'||!marcBien(g.c)||gs.length>=marcMax()||gs.some(x=>x.c===g.c))return;
+    const x={c:g.c,n:marcNom(typeof g.n==='string'?g.n:'')||'Grupo '+g.c.slice(0,4)};if(typeof g.d==='string'&&/^[0-9a-f]{32}$/.test(g.d))x.d=g.d;gs.push(x)});
+  return{i:o.i,k:o.k,gs};
+}
+const marcCad=()=>!!marcVale()&&today()>marcVale();
+function marcAbre(a,gs){
+  const d=DB.marc,o={a,k:d.k,gs:gs||d.gs};
+  if(a==='publica'){save();o.i=d.i;o.p=marcPuntos();if(!Object.keys(o.p.s).length){toast('Aún no hay nada que publicar');return false}if(marcVale())o.x=marcVale()}
+  const u=MARCADOR+'#'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  if(NAT){if(!NAT.abrir||!NAT.abrir(u)){toast('No se ha podido abrir el navegador');return false}return true}
+  if(MARCADOR==='muestra'){toast('La muestra solo funciona en la app de Android');return false}
+  window.open(u,'_blank','noopener');return true;
+}
+let marcF='',marcAb=false;
+function marcForma(){
+  const d=DB.marc,cr=marcF==='crea',L='<label class="fld">Tus tres letras<input type="text" id="mr_i" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(d?d.i:'')+'"></label>';
+  const pie=t=>'<p class="'+MERR+'" id="mr_e" role="alert"></p><button class="btn" data-mr="'+(marcF==='letras'?'guarda':marcF==='crea'?'creado':'unido')+'">'+t+'</button><button class="lnk" data-mr="cancela">Cancelar</button>';
+  if(marcF==='letras')return L+'<p class="sub">La tabla cambiará cuando vuelvas a publicar.</p>'+pie('Guardar');
+  return'<h3>'+(cr?'Crear un grupo':'Unirme a un grupo')+'</h3>'
+   +(cr?'<label class="fld">Nombre del grupo<input type="text" id="mr_n" maxlength="24" autocomplete="off" placeholder="Por ejemplo, Gimnasio"></label>'
+       :'<label class="fld">Mensaje de invitación o código<textarea id="mr_c" rows="3" maxlength="3000" autocomplete="off" spellcheck="false" placeholder="Pégalo aquí"></textarea></label>')
+   +(d?'':L+'<p class="sub">Todo el grupo verá tus letras y tus puntos.</p>'+(marcMenor()?'<label class="ck"><input type="checkbox" id="mr_f"><span>Mi familia lo sabe y está de acuerdo</span></label>':''))
+   +pie(cr?'Crear grupo':'Unirme');
+}
+function renderMarc(){
+  const el=$('marcador');if(!el)return;if(!marcOn()){el.innerHTML='';return}
+  const q=el.querySelector('details');if(q)marcAb=q.open;const d=DB.marc,gs=d?d.gs:[],cad=marcCad(),ELI='<button class="btn" data-mr="crea">Crear un grupo</button><button class="btn sec" data-mr="une">Unirme a un grupo</button>';let h;
+  if(marcF)h=marcForma();
+  else if(cad&&!gs.length)h='<p>'+marcFin()+'</p>';
+  else if(!gs.length)h='<p>Compite en '+marcCompite()+' con quien tú quieras. Crea un grupo y pasa su código, o únete al de otra persona.</p><p class="sub">Es voluntario: si no participas, no se envía nada.</p>'+ELI;
+  else{
+    h='<p>Juegas como <b>'+esc(d.i)+'</b>'+(gs.length>1?' en '+gs.length+' grupos':'')+'. Al publicar se envía esto:</p><div>'+marcFilas().map(x=>'<div class="fila"><span class="fi">'+x[0]+'</span><span class="fd"><b>'+esc(x[1])+'</b></span></div>').join('')+'</div>'
+     +(cad?'<p>'+marcFin()+'</p>':'<button class="btn" data-mr="publica">Publicar</button>')+'<button class="btn sec" data-mr="tabla">'+(gs.length>1?'Solo ver las tablas':'Solo ver la tabla')+'</button><p class="sub">'+marcNota()+'</p><h3>'+(gs.length>1?'Tus grupos':'Tu grupo')+'</h3>'
+     +gs.map((g,j)=>'<div class="mg"><b>'+esc(g.n)+'</b><span class="sub">Código: '+marcVe(g.c)+(g.d?'<br>Lo creaste tú':'')+'</span><div class="chips">'+[['invita','Invitar'],['admin','Administrar'],['fuera','Salir']].filter(x=>x[0]!=='admin'||g.d).map(x=>'<button class="chip" data-mr="'+x[0]+'" data-j="'+j+'" aria-label="'+x[1]+': '+esc(g.n)+'">'+x[1]+'</button>').join('')+'</div></div>').join('')
+     +(gs.length<marcMax()&&!cad?'<div class="mg"><div class="chips"><button class="chip" data-mr="crea">Crear otro grupo</button><button class="chip" data-mr="une">Unirme a otro</button></div></div>':'')
+     +'<div class="mg"><div class="chips"><button class="chip" data-mr="letras">Cambiar mis letras</button><button class="chip" data-mr="sale">Dejar el marcador</button></div></div>';
+  }
+  el.innerHTML='<details class="card"'+(marcAb?' open':'')+'><summary>Marcador</summary><div>'+h+'</div></details>';
+}
+async function onMarc(ev){
+  const b=ev.target.closest('[data-mr]');if(!b)return;const a=b.dataset.mr,d=DB.marc,g=d&&d.gs[+b.dataset.j];marcAb=true;
+  if(a==='publica'||a==='tabla'){marcAbre(a);return}
+  if(a==='admin'){marcAbre('tabla',[g]);return}
+  if(a==='invita'){marcManda(marcTexto(g));return}
+  if(a==='crea'||a==='une'||a==='letras'||a==='cancela'){marcF=a==='cancela'?'':a;renderMarc();const c=$(a==='crea'?'mr_n':a==='une'?'mr_c':'mr_i');if(c)c.focus();return}
+  if(a==='fuera'){
+    if(!confirm('¿Salir de «'+g.n+'»? Se abrirá la página para borrar tus letras y tus puntos de ese grupo.'+(g.d?' El grupo seguirá, pero nadie podrá administrarlo. Si quieres borrarlo para todos, usa antes «Administrar».':''))||!marcAbre('borra',[g]))return;
+    d.gs=d.gs.filter(x=>x!==g);if(persist())toast('Has salido del grupo');renderMarc();return}
+  if(a==='sale'){
+    if(!confirm('¿Dejar el marcador? Se abrirá la página para borrar tus letras y tus puntos de todos tus grupos.'+(d.gs.some(x=>x.d)?' Los que creaste seguirán, pero nadie podrá administrarlos.':''))||!marcAbre('borra'))return;
+    delete DB.marc;if(persist())toast('Has dejado el marcador');renderMarc();return}
+  const e=t=>{$('mr_e').textContent=t},i=$('mr_i')?$('mr_i').value.trim().toUpperCase().normalize('NFC'):d.i,n=$('mr_n')?marcNom($('mr_n').value):'',r=$('mr_c')?marcSaca($('mr_c').value):null;
+  if(a==='creado'&&!n)return e('Ponle un nombre al grupo.');
+  if(a==='unido'&&!r)return e($('mr_c').value.trim()?'Ese código no es correcto. Copia el mensaje de invitación entero y pégalo aquí.':'Pega el mensaje de invitación o escribe el código.');
+  if(a==='unido'&&d&&d.gs.some(x=>x.c===r.c))return e('Ya estás en ese grupo.');
+  if(!/^[A-ZÑ0-9]{3}$/.test(i))return e('Pon tres letras o números, sin tildes.');
+  if($('mr_f')&&!$('mr_f').checked)return e('Antes de participar, háblalo con tu familia.');
+  let x=null;if(a==='creado'){b.disabled=true;try{const l=marcLlave();x={c:await marcCodigo(l),n,d:l}}catch(z){b.disabled=false;return e('Este dispositivo no ha podido crear el código. Prueba otra vez.')}}
+  else if(a==='unido')x={c:r.c,n:r.n||'Grupo '+r.c.slice(0,4)};
+  DB.marc=limpiaMarc({i,k:DB.marc?DB.marc.k:marcLlave(),gs:[...(DB.marc?DB.marc.gs:[]),...(x?[x]:[])]});marcF='';
+  if(persist())toast(a==='creado'?'Grupo creado. Invita a tu gente':a==='unido'?'Ya estás en «'+x.n+'»':'Guardado');renderMarc();
+}
+/* se comparte con el menú del móvil; si no hay, se copia */
+function marcWeb(t){
+  if(navigator.share){navigator.share({text:t}).catch(()=>{});return}
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Invitación copiada. Pégala en WhatsApp')).catch(()=>toast('No se ha podido copiar. Dicta el código'));
+}
 /* ============ EN QUÉ SE BASA LA APP ============ */
 /* [título, qué se sabe, qué hace la app]. Sin citas, autores, años ni bibliografía: así lo quiere el dueño de la app */
 const EV=[
@@ -1900,10 +2273,11 @@ const EV=[
  ['Suplementos','La creatina (3-5 g al día) aumenta la masa magra junto con las pesas. La cafeína mejora el rendimiento (3-6 mg por kilo en los estudios). La proteína en polvo solo ayuda a completar la proteína del día.','Solo información para adultos, con precauciones; nada para menores de 18. Cafeína: 200 mg por toma y 400 mg al día como máximo.'],
  ['Saltos de peso','Si el siguiente peso que tienes es mucho mayor, las repeticiones se quedan por debajo del rango.','La app calcula cuántas harías con el peso nuevo. Si te quedarías 2 o más por debajo, primero sube repeticiones (hasta 15) o baja más lento. Es criterio de la app.'],
  ['Aprender a medir el RIR','Calcular cuántas repeticiones te quedan se aprende: aciertas más con la práctica y cuanto más cerca estás del límite.','Cada dos semanas, una serie hasta el límite en un ejercicio pequeño, para comparar lo que creías con lo que haces. Solo adultos. Es criterio de la app.'],
+ ['Niveles de fuerza','La fuerza depende mucho del peso, del sexo y de la edad. Por eso se compara cuántas veces levantas tu propio peso, con personas de tu edad y tu sexo.','El nivel general sale de tu máximo estimado en press de banca frente a la media de adultos sanos; con mancuernas sale algo más bajo que con barra. Los subniveles solo miran tu mejora: uno por cada 4 %. Los cortes y ese 4 % son criterio de la app. De 18 a 23 años se usan los valores de 24 a 39. Es para motivarte, no una prueba de salud.'],
  ['Valores de los alimentos','Son medias de tablas públicas y de etiquetas. La marca, la receta y la forma de cocinar los cambian.','El estado (en seco, crudo, cocido) va en el nombre, porque al cocerse el arroz, la pasta o la legumbre cogen agua y la carne la pierde. Unos 20 valores son estimaciones a partir de etiquetas o de otros alimentos.'],
  ['Cómo se cuentan las series','Un press trabaja sobre todo el pecho, pero también el tríceps. Hay que decidir cuánto cuenta para cada uno.','Cuenta una serie entera para el músculo principal y media para el que ayuda. Es criterio de la app, por comodidad. Si un músculo parece quedarse corto, la revisión lo señala.']
 ];
-const EVADULT=['Abdominales y grasa','Perder grasa','Después de perder grasa','Semanas con poco tiempo','Ritmo de ganancia de peso','Calorías y ritmo de peso','Calorías de mantenimiento','Límites al perder grasa','Proteína','Suplementos','Grasa corporal con pliegues','Valores de los alimentos'];
+const EVADULT=['Abdominales y grasa','Perder grasa','Después de perder grasa','Semanas con poco tiempo','Ritmo de ganancia de peso','Calorías y ritmo de peso','Calorías de mantenimiento','Límites al perder grasa','Proteína','Suplementos','Grasa corporal con pliegues','Niveles de fuerza','Valores de los alimentos'];
 function renderEvid(){
   let h='<p>Las reglas de la app se basan en estudios científicos. Cuando los estudios no dan una cifra exacta, la app usa un criterio propio y prudente, y aquí lo dice.</p><p class="sub">RIR son las repeticiones que te quedaban por hacer al acabar la serie.</p>';
   h+=EV.filter(e=>!(DB.profile&&DB.profile.age<18&&EVADULT.includes(e[0]))).map(e=>'<h4>'+esc(e[0])+'</h4><p>'+esc(e[1])+'</p><p><b>En la app:</b> '+esc(e[2])+'</p>').join('');
@@ -2058,8 +2432,12 @@ function renderWeek(){const el=$('wkrev');if(!el)return;const t=today();if(!revW
   if(o.pain.length)L.push(['Molestias',o.pain.join(', ')]);
   el.innerHTML='<div class="fnav"><button class="ib" data-wk="-1" aria-label="Semana anterior">'+svg(I_ATRAS)+'</button><b>Del '+corta(o.wk)+' al '+corta(o.end)+'</b><button class="ib" data-wk="1" aria-label="Semana siguiente">'+svg(I_CHEV)+'</button></div>'
    +L.map(x=>'<div class="fila"><span class="fi">'+x[0]+'</span><span class="fd"><b>'+esc(x[1])+'</b></span></div>').join('')
-   +'<button class="btn sec" data-wk="copy">Copiar el resumen</button><p class="sub">Para enviárselo a tu entrenador o pegarlo en un asistente.</p><pre id="wktxt" style="display:none"></pre>'}
+   +(puedeEnviar()?'<button class="btn" data-wk="manda">Enviar el resumen</button><p class="sub">'+(adult()?'Eliges tú la app: tu entrenador por mensaje o un asistente de IA (Claude, ChatGPT, Gemini…). La que elijas recibirá estos datos.':'Eliges tú la app. Envíaselo solo a tu familia o a tu entrenador.')+'</p>':'')
+   +'<button class="btn sec" data-wk="copy">Copiar el resumen</button>'+(puedeEnviar()?'':'<p class="sub">Para enviárselo a tu '+(adult()?'entrenador o pegarlo en un asistente de IA':'familia o a tu entrenador')+'.</p>')+'<pre id="wktxt" style="display:none"></pre>'}
+/* menú Compartir del móvil: vale para cualquier app que acepte texto. La app sigue sin conectarse a nada */
+const puedeEnviar=()=>!!(NAT?NAT.enviar:navigator.share);
 function onWeek(ev){const b=ev.target.closest('[data-wk]');if(!b)return;const a=b.dataset.wk;
+  if(a==='manda'){const tx=weekText(weekObj(revWk));if(NAT){if(!NAT.enviar(tx))toast('No se ha podido. Usa «Copiar el resumen»')}else navigator.share({text:tx}).catch(()=>{});return}
   if(a==='copy'){const tx=weekText(weekObj(revWk));if(NAT){NAT.copiar(tx);toast('Resumen copiado');return}(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>toast('Resumen copiado')).catch(()=>{const p=$('wktxt');p.textContent=tx;p.style.display='block';toast('Mantén pulsado y copia')});return}
   const n=addDays(revWk,7*+a);if(n<=mondayOf(today())){revWk=n;renderWeek()}}
 /* ============ ALIMENTOS ============ */
@@ -2841,7 +3219,7 @@ const AVISO='<p>Esta app propone entrenamientos de fuerza generales. No es un se
  +'<p>Si tienes una enfermedad o una lesión, estás embarazada o tomas medicación, consulta antes con tu médico. Para si notas dolor, mareo o falta de aire.</p>'
  +'<p>La app es gratuita y se ofrece sin garantías.</p>';
 const aceptado=()=>!!(DB.cfg.acep&&DB.cfg.acep.v>=AVISO_V);
-function renderIni(){$('ini-txt').innerHTML=AVISO;$('ac1').checked=$('ac2').checked=false;$('ini-msg').textContent=''}
+function renderIni(){$('ini-txt').innerHTML=AVISO+(cadOn()?'<p class="sub">Es una versión de prueba, hasta el '+cadTxt()+'. Después podrás seguir usándola, pero sin el marcador.</p>':'');$('ac1').checked=$('ac2').checked=false;$('ini-msg').textContent=''}
 function acepta(){
   if(!$('ac1').checked||!$('ac2').checked){$('ini-msg').textContent='Para usar la app hay que marcar las dos casillas.';return}
   DB.cfg.acep={v:AVISO_V,d:today()};persist();show(DB.plan?'hoy':'perfil');
@@ -2945,7 +3323,7 @@ function guardaPerfil(){
   if(antes&&DB.plan&&f(antes)===f(P)){
     const W=diasPlan(P);if(W.length===DB.plan.days.length)DB.plan.days.forEach((d,i)=>d.wd=W[i].wd);
     if(JSON.stringify(antes.sem)!==JSON.stringify(P.sem))DB.plan.notes=buildPlan(P).notes;
-    DB.profile=P;apuntaPeso(P,antes);persist();cur=null;curDay=diaDeHoy();loadSession();renderPerfil();updTop();toast('Guardado');return}
+    DB.profile=P;apuntaPeso(P,antes);persist();cur=null;abreDia(curDate);loadSession();renderPerfil();updTop();toast('Guardado');return}
   genPlan(P);
 }
 /* el peso del perfil solo se apunta como pesaje si es nuevo */
@@ -2956,7 +3334,7 @@ function genPlan(P){
   DB.profile=P;DB.plan=buildPlan(P);
   if(antes&&antes.goal==='def'&&P.goal!=='def'&&P.age>=18)DB.plan.notes.unshift('Terminas la fase de perder grasa. Para no recuperar lo perdido: sigue activo (unos 200-300 minutos por semana entre caminar y otras actividades), pésate cada semana y no dejes de golpe de controlar la comida.');
   apuntaPeso(P,antes);
-  sucio=false;curDate=today();panel=null;porSerie.clear();sueltos.clear();curDay=diaDeHoy();loadSession();persist();
+  sucio=false;panel=null;porSerie.clear();sueltos.clear();abreDia(today());loadSession();persist();
   toast('Plan creado');show('plan');return true;
 }
 
@@ -2967,7 +3345,7 @@ function renderDatos(){
   renderCopia();$('equipcard').style.display=P?'':'none';if(P)renderEquip();
   $('aj').innerHTML='<section class="card"><h2>Aspecto</h2>'+elige('tema',[['claro','Claro'],['oscuro','Oscuro'],['auto','Como el móvil']],'segs')
     +(P&&!menor(P)?'<label class="ck"><input type="checkbox" id="aj_oc"'+(sinNum()?' checked':'')+'><span>Ocultar peso, grasa y calorías</span></label>':'')+'</section>'
-    +'<div class="lista">'+f('priv','Privacidad y avisos')+f('evid','En qué se basa la app')+f('borra','Borrar todos mis datos')+'</div><p class="sub pie">'+APP+' '+VERSION+'</p>';
+    +'<div class="lista">'+f('priv','Privacidad y avisos')+f('evid','En qué se basa la app')+f('borra','Borrar todos mis datos')+'</div><p class="sub pie">'+APP+' '+VERSION+(cadOn()?'. Versión de prueba, hasta el '+cadTxt()+'.':'')+'</p>';
   pon('tema',DB.cfg.tema||'claro');
 }
 function onAjustes(ev){const b=ev.target.closest('[data-aj]');if(!b)return;if(b.dataset.aj==='borra')borraTodo();else show(b.dataset.aj)}
@@ -3083,15 +3461,29 @@ function ponCopia(d){
   if(!n.profile&&!ns&&!nw)throw new Error('vacío');
   if((DB.profile||Object.keys(DB.sessions).length)&&!confirm('Se borrarán los datos de este dispositivo y se pondrán los de la copia ('+ns+(tot>ns?' de '+tot:'')+' sesiones). ¿Continuar?'))return;
   /* el descargo aceptado y el aspecto son de este móvil; ocultar los números se respeta si estaba en cualquiera de los dos */
-  const c=DB.cfg;if(c.acep)n.cfg.acep=c.acep;else delete n.cfg.acep;if(c.oculta)n.cfg.oculta=true;if(c.tema)n.cfg.tema=c.tema;
+  const c=DB.cfg;if(c.acep)n.cfg.acep=c.acep;else delete n.cfg.acep;if(c.oculta)n.cfg.oculta=true;if(c.tema)n.cfg.tema=c.tema;if(DB.marc&&(!n.marc||!n.marc.gs.length))n.marc=DB.marc;
   clearTimeout(saveT);DB=n;persist();cur=null;panel=null;porSerie.clear();progEj=null;grV={};grD=null;init();toast('Copia recuperada');
 }
 function renderPriv(){
   $('pv').innerHTML='<section class="card"><h2>Avisos</h2>'+AVISO+'<p class="sub">'+(DB.cfg.acep?'Lo aceptaste el '+corta(DB.cfg.acep.d)+'/'+DB.cfg.acep.d.slice(0,4)+'.':'Aún no lo has aceptado.')+'</p></section>'
-   +'<section class="card"><h2>Tus datos</h2><ul class="pl"><li>Se guardan solo en este dispositivo. No hay cuenta, y la app no los envía a nadie.</li><li>La app no tiene anuncios ni mide lo que haces.</li><li>Guarda lo que tú escribes: edad, objetivo, entrenamientos y, si quieres, peso, medidas, pliegues, comida y tus respuestas de salud.</li><li>No van cifrados dentro del móvil: quien pueda desbloquearlo puede verlos.</li><li>Puedes borrarlos cuando quieras en Datos.</li>'
+   +'<section class="card"><h2>Tus datos</h2><ul class="pl"><li>Se guardan solo en este dispositivo. No hay cuenta, y la app no los envía a nadie por su cuenta.</li><li>Solo salen si tú los envías, los copias o guardas una copia. Quien los reciba, también un asistente de IA, los tratará según sus propias condiciones.</li><li>La app no tiene anuncios ni mide lo que haces.</li><li>Guarda lo que tú escribes: edad, objetivo, entrenamientos y, si quieres, peso, medidas, pliegues, comida y tus respuestas de salud.</li><li>No van cifrados dentro del móvil: quien pueda desbloquearlo puede verlos.</li><li>Puedes borrarlos cuando quieras en Datos.</li>'
+   +(MARCADOR?'<li>Marcador: es voluntario. Al pulsar «Publicar» se abre una página que guarda en un servidor de la Unión Europea tus tres letras, tus puntos y, si sales en Fuerza, el nombre de tu nivel. Los ve quien tenga el código de tus grupos: pásalo solo a gente que conozcas. El nombre del grupo no se envía. Puedes borrarlos cuando quieras; si pasas 60 días sin publicar, se borran solos. Quien creó el grupo puede expulsarte: se borran tus puntos y quedan tus letras en la lista de expulsados.</li>':'')
    +(WEB?'<li>La página está alojada en un servidor de otra empresa, que puede registrar la dirección IP de quien la abre. Lo que escribes no llega a ese servidor.</li>':'<li>No tiene permiso para conectarse a internet.</li>')+'</ul></section>'
-   +'<section class="card"><h2>Licencias</h2><p class="sub">Alimentos: contiene datos de BEDCA (AESAN/BEDCA, Base de Datos Española de Composición de Alimentos) y de Open Food Facts (licencia ODbL, opendatacommons.org).</p><p class="sub">Letra: Barlow. Copyright 2017 The Barlow Project Authors (github.com/jpt/barlow), con licencia SIL Open Font License 1.1 (openfontlicense.org).</p></section>';
+   +'<section class="card"><h2>Licencias</h2><p class="sub">Alimentos: contiene datos de BEDCA (AESAN/BEDCA, Base de Datos Española de Composición de Alimentos) y de Open Food Facts (licencia ODbL, opendatacommons.org).</p><p class="sub">Niveles de fuerza: medias de press de banca del Cooper Center Longitudinal Study (Farrell y otros, Journal of Sport and Health Science), con licencia CC BY-NC-ND 4.0 (creativecommons.org).</p><p class="sub">Letra: Barlow. Copyright 2017 The Barlow Project Authors (github.com/jpt/barlow), con licencia SIL Open Font License 1.1 (openfontlicense.org).</p></section>';
 }
+/* ============ VERSIÓN DE PRUEBA ============
+   CADUCA es el último día. Solo cuenta en la app de Android: en el iPhone la versión se cambia sola.
+   No bloquea nada: avisa desde dos semanas antes y, pasado el día, solo se cierra el marcador (lo comprueba el servidor) */
+const cadOn=()=>!!(NAT&&CADUCA);
+const cadTxt=()=>+CADUCA.slice(8)+' de '+MESL[+CADUCA.slice(5,7)-1]+' de '+CADUCA.slice(0,4);
+const cadEstado=()=>!cadOn()?0:today()>CADUCA?2:dd(today(),CADUCA)<=14?1:0;
+function renderCad(){
+  const e=cadEstado(),el=$('cad'),ve=PRINC.includes(curView)&&(e===2||(e===1&&DB.cfg.cad!==CADUCA));
+  el.innerHTML=!ve?'':'<div class="alert w">'+(e===1
+    ?'<b>Esta versión de prueba vale hasta el '+cadTxt()+'.</b> Pide la nueva a quien te pasó la app: se instala encima y conserva tus datos. <button class="lnk" data-cad="1">Entendido</button>'
+    :'<b>Esta versión de prueba terminó el '+cadTxt()+'.</b> Puedes seguir usándola, pero el marcador está cerrado. Pide la nueva a quien te pasó la app: se instala encima y conserva tus datos.')+'</div>';
+}
+function onCad(ev){if(!ev.target.closest('[data-cad]'))return;DB.cfg.cad=CADUCA;persist();renderCad()}
 
 /* ============ NAVEGACIÓN ============ */
 const VISTAS={ini:renderIni,perfil:renderPerfil,plan:renderPlan,hoy:()=>{if(!cur)loadSession();renderHoy()},comida:renderFood,prog:renderProg,datos:renderDatos,priv:renderPriv,evid:renderEvid};
@@ -3105,8 +3497,8 @@ function show(v){
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('nav.main button').forEach(b=>{const on=b.dataset.view===v;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   document.body.classList.toggle('sinnav',!PRINC.includes(v));
-  VISTAS[v]();updTop();
-  window.scrollTo(0,0);
+  VISTAS[v]();updTop();renderCad();
+  window.scrollTo(0,0);if(v==='hoy')nivLuego();
   const n=$('nav'),b=n.querySelector('.on');if(b&&n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;
 }
 /* cabecera: objetivo, semana, sesiones, peso y grasa */
@@ -3117,12 +3509,13 @@ function updTop(){
     L.push('Semana '+(Math.floor(planAgeDays()/7)+1),sessionsBetween(a,addDays(a,6)).length+' de '+n+(n===1?' día':' días'));
     if(!sinNum()){const w=Object.keys(DB.weights).sort().pop();if(w)L.push(dec(r1(DB.weights[w]))+' kg');const g=verGrasa()&&ultGrasa();if(g)L.push('Grasa '+dec(g.g)+' %')}
   }else $('top-sub').textContent='Tu plan de fuerza, hecho a tu medida';
-  $('pills').innerHTML=L.map(x=>'<span>'+esc(x)+'</span>').join('');
+  $('pills').innerHTML=nivEtiq()+L.map(x=>'<span>'+esc(x)+'</span>').join('');
   const na=DB.plan?reviewItems().filter(i=>i.lvl==='w'||i.lvl==='b').length:0,bp=document.querySelector('nav.main [data-view=prog]');
   bp.classList.toggle('hay',na>0);if(na)bp.setAttribute('aria-label','Progreso, '+na+(na===1?' aviso':' avisos'));else bp.removeAttribute('aria-label');
 }
 /* botón Atrás de Android y flechas de la app: 1 si ha hecho algo, 0 si hay que salir */
 function atras(){
+  if(subeOn){nivCierra();return 1}
   if(visor.on){visor.cierra();return 1}
   if(curView==='ini')return 0;
   if(curView==='priv'&&!aceptado()){show('ini');return 1}
@@ -3131,8 +3524,8 @@ function atras(){
   if(!DB.plan&&curView==='datos'){show('perfil');return 1}
   return 0;
 }
-function init(){curDate=today();vistoDia=curDate;curDay=diaDeHoy();loadSession();tema();curView='';show(DB.plan?'hoy':'perfil')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b){b.dataset.ir==='atras'?atras():show(b.dataset.ir)}});
+function init(){abreDia(today());vistoDia=curDate;loadSession();tema();curView='';show(DB.plan?'hoy':'perfil')}
+document.addEventListener('click',e=>{if(e.target.closest('#pNiv')){show('prog');$('niveles').scrollIntoView({block:'start'});return}const b=e.target.closest('[data-ir]');if(b){b.dataset.ir==='atras'?atras():show(b.dataset.ir)}});
 document.querySelectorAll('nav.main button').forEach(b=>b.onclick=()=>show(b.dataset.view));
 buildPerfil();
 $('ac-ok').onclick=acepta;$('f_gen').onclick=guardaPerfil;
@@ -3140,9 +3533,10 @@ $('perfil').addEventListener('change',()=>{sucio=true;updPerfil()});
 $('perfil').addEventListener('input',()=>{sucio=true;updPerfil()});
 $('v-hoy').addEventListener('click',onClick);
 $('exlist').addEventListener('input',onEdit);$('exlist').addEventListener('change',onCambio);$('exlist').addEventListener('keydown',onTecla);
-$('date').onchange=()=>{const d=$('date').value,f=okDate(d)&&d<=today()?d:today();cambiaDia(()=>{curDate=f;curDay=diaDe(f)})};
+$('date').onchange=()=>{const d=$('date').value,f=okDate(d)&&d<=today()?d:today();cambiaDia(()=>abreDia(f))};
 $('plan-body').addEventListener('click',onPlan);
 $('ejs').addEventListener('click',onEjs);$('review').addEventListener('click',onReview);
+$('niveles').addEventListener('click',onNiv);$('marcador').addEventListener('click',onMarc);$('cad').addEventListener('click',onCad);$('sube').addEventListener('click',onNiv);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&subeOn)nivCierra()});
 $('wadd').onclick=addWeight;$('madd').onclick=addMeas;
 ['input','change','click'].forEach(t=>$('grasa').addEventListener(t,onGrasa));
 $('aj').addEventListener('click',onAjustes);$('aj').addEventListener('change',onAjCambio);
