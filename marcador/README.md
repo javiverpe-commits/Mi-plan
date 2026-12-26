@@ -4,14 +4,12 @@ Tabla de puntos entre conocidos, al estilo de las recreativas. La app abre esta 
 
 ## Ponerlo en marcha (una sola vez)
 
-[![Poner en marcha en Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/javiverpe-commits/Mi-plan/tree/main/marcador)
+1. En Cloudflare, `Workers y Pages`, importa este repositorio con el nombre `mi-plan`.
+2. En `Configuración > Compilaciones`, pon `/marcador` como directorio raíz.
+3. En `Configuración > Variables y secretos`, añade un secreto llamado `CLAVES` con la clave de tu grupo: 10 caracteres o más. Para varios grupos, sepáralas con comas.
+4. La dirección que te da, `https://….workers.dev`, es la que se pone en la app.
 
-1. Pulsa el botón y entra en tu cuenta de Cloudflare (o créala, es gratis).
-2. Conecta tu GitHub. Cloudflare crea ahí un repositorio nuevo con este código.
-3. En `CLAVES`, inventa la clave de tu grupo: 10 caracteres o más. Para varios grupos, sepáralas con comas.
-4. Pulsa el botón de desplegar y copia la dirección que te da, `https://….workers.dev`, para ponerla en la app.
-
-Después, cada cambio en ese repositorio se pone en marcha solo.
+Después, cada cambio en este repositorio se pone en marcha solo.
 
 ## Qué se guarda
 
