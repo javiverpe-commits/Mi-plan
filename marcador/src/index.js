@@ -1,17 +1,36 @@
 /* Marcador de «Mi plan»: recibe tres letras y unos puntos, los guarda en la Unión Europea y devuelve la tabla del grupo.
-   No guarda nombres, edades, pesos, correos ni direcciones IP. Las claves de los grupos están en el secreto CLAVES. */
+   No guarda nombres (tampoco el del grupo), edades, pesos, correos ni direcciones IP.
+   Cada grupo tiene un código que genera la app: 11 símbolos que salen de la llave de quien lo crea y uno de comprobación.
+   Quien tiene esa llave demuestra que el grupo es suyo sin que aquí se guarde nada. CLAVES (secreto) son las claves de los grupos de antes. */
 import { DurableObject } from 'cloudflare:workers';
 
 const DIA = 864e5, CADUCA = 60;               // días sin publicar para borrar a alguien
 const MAXJ = 100;                             // personas por grupo
+const NUEVOS = 40;                            // grupos nuevos al día, entre todos
+const ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // 31 símbolos, sin los que se confunden (0 O 1 I L)
 const txt = d => new Date(d).toISOString().slice(0, 10);
 const esFecha = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(Date.parse(s)) && txt(Date.parse(s)) === s;
 const lunes = d => { const t = Date.parse(txt(d)), w = (new Date(t).getUTCDay() + 6) % 7; return txt(t - w * DIA); };
 const ent = (v, a, b) => Number.isInteger(v) && v >= a && v <= b ? v : null;
 const num = (v, a, b) => typeof v === 'number' && isFinite(v) && v >= a && v <= b ? Math.round(v * 10) / 10 : null;
+const LLAVE = /^[0-9a-f]{32}$/;
 const obj = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {};
 const norma = s => typeof s === 'string' ? s.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase() : '';
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+
+/* código de grupo bien escrito, o null. El último símbolo comprueba los otros once */
+export function codigo(s) {
+  if (typeof s !== 'string' || s.length > 40) return null;
+  const c = s.toUpperCase().replace(/[\s-]/g, ''); if (c.length !== 12) return null;
+  let t = 0; for (let i = 0; i < 12; i++) { const v = ABC.indexOf(c[i]); if (v < 0) return null; if (i < 11) t += (i + 1) * v; else if (t % 31 !== v) return null; }
+  return c;
+}
+/* el código que le toca a la llave de quien creó el grupo */
+export async function codigoDe(d) {
+  const h = await sha('grupo:' + d); let c = '', t = 0;
+  for (let i = 0; i < 11; i++) { const v = parseInt(h.slice(4 * i, 4 * i + 4), 16) % 31; c += ABC[v]; t += (i + 1) * v; }
+  return c + ABC[t % 31];
+}
 
 /* deja solo números dentro de lo posible. Lo demás se tira */
 export function limpia(p, ahora) {
@@ -30,37 +49,75 @@ export function limpia(p, ahora) {
   return Object.keys(r.s).length ? r : null;
 }
 
-/* un objeto por grupo: los grupos no comparten nada */
+/* un objeto por grupo: los grupos no comparten nada. Las tablas se crean al publicar por primera vez, no al preguntar por un código */
 export class Grupo extends DurableObject {
-  constructor(ctx, env) {
-    super(ctx, env); this.sql = ctx.storage.sql; this.veces = [];
-    ctx.blockConcurrencyWhile(async () => {
-      this.sql.exec('CREATE TABLE IF NOT EXISTS jug(id TEXT PRIMARY KEY, i TEXT NOT NULL UNIQUE, act INTEGER NOT NULL, f TEXT)');
-      this.sql.exec('CREATE TABLE IF NOT EXISTS pts(id TEXT NOT NULL, per TEXT NOT NULL, v TEXT NOT NULL, PRIMARY KEY(id, per))');
-    });
+  constructor(ctx, env) { super(ctx, env); this.sql = ctx.storage.sql; this.veces = []; this.hay = this.sql.exec("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'jug'").toArray().length > 0; if (this.hay) this.tablas(); }
+  tablas() {
+    this.sql.exec('CREATE TABLE IF NOT EXISTS jug(id TEXT PRIMARY KEY, i TEXT NOT NULL UNIQUE, act INTEGER NOT NULL, f TEXT)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS pts(id TEXT NOT NULL, per TEXT NOT NULL, v TEXT NOT NULL, PRIMARY KEY(id, per))');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS fuera(id TEXT PRIMARY KEY, i TEXT NOT NULL)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS est(k TEXT PRIMARY KEY, v INTEGER NOT NULL)'); this.hay = true;
   }
   freno() { const t = Date.now(); this.veces = this.veces.filter(x => t - x < 6e4); if (this.veces.length >= 60) return true; this.veces.push(t); return false; }
+  uno(q, ...a) { return this.hay ? this.sql.exec(q, ...a).toArray()[0] : undefined; }
+  cerrado() { return !!this.uno("SELECT v FROM est WHERE k = 'cerrado'"); }
+  echado(id) { return !!(id && this.uno('SELECT i FROM fuera WHERE id = ?', id)); }
   borraUno(id) { this.sql.exec('DELETE FROM pts WHERE id = ?', id); this.sql.exec('DELETE FROM jug WHERE id = ?', id); }
+  async vacia() { await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); this.hay = false; }
   limpiaViejo(t) {
     for (const j of this.sql.exec('SELECT id FROM jug WHERE act < ?', t - CADUCA * DIA).toArray()) this.borraUno(j.id);
     this.sql.exec("DELETE FROM pts WHERE per LIKE 's%' AND per < ?", 's' + txt(t - 21 * DIA)); this.sql.exec("DELETE FROM pts WHERE per LIKE 'm%' AND per < ?", 'm' + txt(t - 70 * DIA).slice(0, 7));
   }
-  async publica(id, i, p) {
+  /* despertador: borra a quien lleva 60 días sin publicar y, si no queda nadie, el grupo entero */
+  async alarm() {
+    const t = Date.now(); if (!this.hay) return; this.limpiaViejo(t);
+    const v = this.uno('SELECT MIN(act) a FROM jug').a, c = this.uno("SELECT v FROM est WHERE k = 'cerrado'"), s = c ? c.v : v;
+    if (s == null || s < t - CADUCA * DIA) return this.vacia();
+    await this.ctx.storage.setAlarm(s + CADUCA * DIA + 36e5);
+  }
+  async publica(id, i, p, estrena) {
     if (this.freno()) return { mal: 'prisa' };
+    if (this.cerrado()) return { mal: 'cerrado' }; if (this.echado(id)) return { mal: 'fuera' };
+    if (!this.hay) { if (!estrena) return { mal: 'nuevo' }; this.tablas(); }
     const t = Date.now(); this.limpiaViejo(t);
-    const otro = this.sql.exec('SELECT id FROM jug WHERE i = ?', i).toArray()[0]; if (otro && otro.id !== id) return { mal: 'letras' };
-    if (!this.sql.exec('SELECT id FROM jug WHERE id = ?', id).toArray().length && this.sql.exec('SELECT COUNT(*) n FROM jug').one().n >= MAXJ) return { mal: 'lleno' };
+    const otro = this.uno('SELECT id FROM jug WHERE i = ?', i); if (otro && otro.id !== id) return { mal: 'letras' };
+    if (!this.uno('SELECT id FROM jug WHERE id = ?', id) && this.uno('SELECT COUNT(*) n FROM jug').n >= MAXJ) return { mal: 'lleno' };
     this.sql.exec('INSERT INTO jug(id, i, act, f) VALUES(?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET i = excluded.i, act = excluded.act, f = excluded.f', id, i, t, p.f ? JSON.stringify(p.f) : null);
     for (const [k, v] of Object.entries(p.s)) this.pon(id, 's' + k, v); for (const [k, v] of Object.entries(p.m)) this.pon(id, 'm' + k, v);
-    return this.tabla(id);
+    if (await this.ctx.storage.getAlarm() == null) await this.ctx.storage.setAlarm(t + CADUCA * DIA + 36e5);
+    return this.ve(id);
   }
   pon(id, per, v) { this.sql.exec('INSERT INTO pts(id, per, v) VALUES(?, ?, ?) ON CONFLICT(id, per) DO UPDATE SET v = excluded.v', id, per, JSON.stringify(v)); }
-  async tabla(id) {
-    const t = Date.now(), J = new Map(); for (const j of this.sql.exec('SELECT id, i, f FROM jug WHERE act >= ? ORDER BY i', t - CADUCA * DIA)) J.set(j.id, { i: j.i, yo: j.id === id ? 1 : 0, f: j.f ? JSON.parse(j.f) : null, s: {}, m: {} });
+  ve(id) {
+    const t = Date.now(), J = new Map(); if (!this.hay) return { j: [], hoy: lunes(t) };
+    for (const j of this.sql.exec('SELECT id, i, f FROM jug WHERE act >= ? ORDER BY i', t - CADUCA * DIA)) J.set(j.id, { i: j.i, yo: j.id === id ? 1 : 0, f: j.f ? JSON.parse(j.f) : null, s: {}, m: {} });
     for (const x of this.sql.exec('SELECT id, per, v FROM pts')) { const j = J.get(x.id); if (j) j[x.per[0]][x.per.slice(1)] = JSON.parse(x.v); }
     return { j: [...J.values()], hoy: lunes(t) };
   }
-  async borra(id) { if (this.freno()) return { mal: 'prisa' }; this.borraUno(id); return { ok: 1 }; }
+  async tabla(id) { return this.cerrado() ? { mal: 'cerrado' } : this.echado(id) ? { mal: 'fuera' } : this.ve(id); }
+  async borra(id) {
+    if (this.freno()) return { mal: 'prisa' }; if (!this.hay) return { ok: 1 };
+    this.borraUno(id); if (!this.cerrado() && !this.uno('SELECT i FROM jug') && !this.uno('SELECT i FROM fuera')) await this.vacia(); return { ok: 1 };
+  }
+  /* solo para quien creó el grupo (lo comprueba fetch) */
+  async manda(a, i, id) {
+    if (this.freno()) return { mal: 'prisa' }; if (this.cerrado()) return { mal: 'cerrado' };
+    if (a === 'cierra') {
+      if (!this.hay) return { ok: 1 }; const t = Date.now();
+      for (const x of ['jug', 'pts', 'fuera']) this.sql.exec('DELETE FROM ' + x);
+      this.sql.exec("INSERT INTO est(k, v) VALUES('cerrado', ?)", t); await this.ctx.storage.setAlarm(t + CADUCA * DIA + 36e5); return { ok: 1 };
+    }
+    if (a === 'echa') { const j = this.uno('SELECT id FROM jug WHERE i = ?', i); if (j && j.id !== id) { this.sql.exec('INSERT OR REPLACE INTO fuera(id, i) VALUES(?, ?)', j.id, i); this.borraUno(j.id); } }
+    if (a === 'readmite' && this.hay) this.sql.exec('DELETE FROM fuera WHERE i = ?', i);
+    return this.admin(id);
+  }
+  async admin(id) { const r = await this.tabla(id); if (!r.mal) r.fuera = this.hay ? this.sql.exec('SELECT i FROM fuera ORDER BY i').toArray().map(x => x.i) : []; return r; }
+  /* contador de grupos nuevos del día: vive en un objeto aparte, sin datos de nadie */
+  async cupo() {
+    const d = txt(Date.now()); this.sql.exec('CREATE TABLE IF NOT EXISTS cupo(d TEXT PRIMARY KEY, n INTEGER NOT NULL)'); this.sql.exec('DELETE FROM cupo WHERE d <> ?', d);
+    const n = (this.sql.exec('SELECT n FROM cupo').toArray()[0] || { n: 0 }).n; if (n >= NUEVOS) return false;
+    this.sql.exec('INSERT INTO cupo(d, n) VALUES(?, 1) ON CONFLICT(d) DO UPDATE SET n = n + 1', d); return true;
+  }
 }
 
 const di = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
@@ -72,15 +129,28 @@ export default {
     const o0 = req.headers.get('origin'); if (o0 !== u.origin || !(req.headers.get('content-type') || '').startsWith('application/json')) return di({ mal: 'origen' }, 403);
     if (+(req.headers.get('content-length') || 0) > 4096) return di({ mal: 'datos' }, 413);
     let o; try { const t = await req.text(); if (t.length > 4096) return di({ mal: 'datos' }, 413); o = obj(JSON.parse(t)); } catch { return di({ mal: 'datos' }, 400); }
-    const claves = String(env.CLAVES || '').split(/[\n,;]/).map(norma).filter(Boolean); if (!claves.length || claves.some(c => c.length < 10)) return di({ mal: 'montar' }, 503);
-    const g = norma(o.g), H = await Promise.all(claves.map(sha)), hg = await sha(g); if (!H.includes(hg)) return di({ mal: 'clave' }, 403);
+    const c = codigo(o.g); let hg, pre = 'jugador:';
+    if (c) { hg = await sha('codigo:' + c); pre += c + ':'; }                       // la misma persona no se reconoce de un grupo a otro
+    else {
+      const claves = String(env.CLAVES || '').split(/[\n,;]/).map(norma).filter(x => x.length >= 10); hg = await sha(norma(o.g));
+      if (!(await Promise.all(claves.map(sha))).includes(hg)) return di({ mal: 'clave' }, 403);
+    }
     let ns = env.GRUPO; if (env.LOCAL !== '1') ns = ns.jurisdiction('eu');          // en Cloudflare, siempre en la Unión Europea
-    const gr = ns.get(ns.idFromName(hg)), id = typeof o.k === 'string' && /^[0-9a-f]{32}$/.test(o.k) ? await sha('jugador:' + o.k) : null;
-    const sale = r => di(r, r.mal === 'prisa' ? 429 : r.mal ? 409 : 200);
-    if (o.a === 'tabla') return sale(await gr.tabla(id));
+    const gr = ns.get(ns.idFromName(hg)), id = typeof o.k === 'string' && LLAVE.test(o.k) ? await sha(pre + o.k) : null;
+    const mio = !!c && typeof o.d === 'string' && LLAVE.test(o.d) && await codigoDe(o.d) === c;
+    const sale = r => di(r, r.mal === 'prisa' ? 429 : r.mal ? 409 : 200), letras = typeof o.i === 'string' && /^[A-ZÑ0-9]{3}$/.test(o.i);
+    if (o.a === 'tabla') return sale(await (mio ? gr.admin(id) : gr.tabla(id)));
+    if (o.a === 'cierra' || (letras && (o.a === 'echa' || o.a === 'readmite'))) return mio ? sale(await gr.manda(o.a, o.i, id)) : di({ mal: 'dueno' }, 403);
     if (!id) return di({ mal: 'datos' }, 400);
     if (o.a === 'borra') return sale(await gr.borra(id));
-    if (o.a === 'publica') { const p = limpia(o.p, Date.now()); if (!p || typeof o.i !== 'string' || !/^[A-ZÑ0-9]{3}$/.test(o.i)) return di({ mal: 'datos' }, 400); return sale(await gr.publica(id, o.i, p)); }
+    if (o.a === 'publica') {
+      if (esFecha(o.x) && txt(Date.now()) > o.x) return di({ mal: 'vieja' }, 409);  // versión de prueba caducada
+      const p = limpia(o.p, Date.now()); if (!p || !letras) return di({ mal: 'datos' }, 400);
+      let r = await gr.publica(id, o.i, p, !c);
+      if (r.mal === 'nuevo') r = await ns.get(ns.idFromName('registro')).cupo() ? await gr.publica(id, o.i, p, true) : { mal: 'cupo' };
+      if (mio && !r.mal) r = await gr.admin(id);
+      return sale(r);
+    }
     return di({ mal: 'datos' }, 400);
   }
 };
