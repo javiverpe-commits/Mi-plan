@@ -2,6 +2,8 @@
 
 Tabla de puntos entre conocidos, al estilo de las recreativas. La app abre esta página con un nombre o nick, un nivel y unos puntos; aquí se guardan y se enseña la tabla del grupo.
 
+La tabla es un podio de columnas griegas: la altura es el puesto y el casco, el nivel de cada persona en la app.
+
 ## Grupos
 
 Cada persona puede crear los suyos desde la app. La app genera un código de 12 símbolos: 11 salen de una llave al azar que se queda en el móvil de quien crea el grupo, y el último comprueba los demás. Quien tiene esa llave puede expulsar a alguien o borrar el grupo. El nombre del grupo no llega aquí.
