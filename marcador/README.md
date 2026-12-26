@@ -11,6 +11,7 @@ Cada persona puede crear los suyos desde la app. La app genera un código de 12 
 1. En Cloudflare, `Workers y Pages`, importa este repositorio con el nombre `mi-plan`.
 2. En `Configuración > Compilaciones`, pon `/marcador` como directorio raíz.
 3. La dirección que te da, `https://….workers.dev`, es la que se pone en la app.
+4. El nombre de la cuenta que sale en esa dirección se cambia en `Workers y Pages`, `Tu subdominio`. Después hay que volver a publicar el marcador y montar las apps con la dirección nueva: la antigua deja de funcionar.
 
 Después, cada cambio en este repositorio se pone en marcha solo. El secreto `CLAVES` solo hace falta para los grupos de las versiones antiguas de la app (1.15 y 1.19).
 
