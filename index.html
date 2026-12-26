@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Mi plan 1.16. Letra: Barlow, Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow), SIL Open Font License 1.1 (https://openfontlicense.org). -->
+<!-- Mi plan 1.18. Letra: Barlow, Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow), SIL Open Font License 1.1 (https://openfontlicense.org). -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15181e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TIrPdOsHuAWAsxzLkksq+ZKSBltlSu/US0UdUhTmjLc='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zA7UtdSqfEAkWo27MHmGvQZTSuRjhnAIpKsp1cIjgcw='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Mi plan de entrenamiento</title>
 <meta name="robots" content="noindex,nofollow">
@@ -208,7 +208,7 @@ html.visor{overflow:hidden}
 #visor .ib{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:50px;height:50px;border-radius:25px;background:var(--card);color:var(--ink);border-color:var(--g)}
 
 /* niveles de fuerza */
-#niveles{scroll-margin-top:62px;display:flex;flex-direction:column;gap:12px}#niveles:empty{display:none}.niv .nh{display:flex;justify-content:space-between;align-items:flex-start}.niv .nh .sub{display:block}.nn{display:block;font:700 46px/1 'Barlow Condensed',sans-serif}.nd{font:700 20px/1.2 'Barlow Condensed',sans-serif;color:var(--g)}
+#niveles{scroll-margin-top:62px}.niv{display:flex;flex-direction:column;gap:11px}#niveles:empty{display:none}.niv .nh{display:flex;justify-content:space-between;align-items:flex-start}.niv .nh .sub{display:block}.nn{display:block;font:700 46px/1 'Barlow Condensed',sans-serif}.nd{font:700 20px/1.2 'Barlow Condensed',sans-serif;color:var(--g)}
 .barra{display:block;margin:2px 0}.barra .eje{fill:#8b919c}.barra .ya{fill:var(--ink)}.barra .es{fill:var(--y);stroke:var(--ink);stroke-width:2}.barra .no{fill:var(--card);stroke:#9aa1ad;stroke-width:2}
 .bar.alta{height:10px;border-radius:5px;margin:0}.bar.alta i{border-radius:5px}.ext2{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--g);margin-top:5px}
 .mas{font:700 23px/1 'Barlow Condensed',sans-serif;white-space:nowrap}.mas.neg{color:var(--g)}
@@ -230,6 +230,13 @@ html.visor{overflow:hidden}
 /* grupos del marcador y versión de prueba */
 .mg{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}.mg>b{font-size:18px;overflow-wrap:anywhere}.mg .sub{margin-top:-6px}
 #cad{max-width:680px;margin:0 auto;padding:12px 12px 0}#cad:empty{display:none}#cad .lnk{display:block;padding:8px 0 2px}
+
+/* apartados plegables de Progreso */
+.gru{font-size:22px;padding:8px 6px 0;margin-bottom:-2px}
+main>.plgs{gap:1px;background:var(--line);border-radius:16px;overflow:hidden}.plgs>div{display:flex;flex-direction:column;gap:1px}.plgs>div:empty{display:none}
+.card.plg{display:block;border-radius:0;padding:0}.plg>summary{padding:9px 16px;min-height:50px;font-size:20px;gap:12px}.plg>div{margin:0!important;padding:4px 16px 16px}
+.plg .pt1{flex:1 1 auto;min-width:0}.plg .val{flex:0 1 auto;font:600 16px/1.25 Barlow,system-ui,sans-serif;color:var(--g);text-align:right;overflow-wrap:anywhere}.plg .val:empty{display:none}
+.plg>summary:focus-visible{outline-offset:-3px;box-shadow:none}
 </style>
 </head>
 <body class="sinnav">
@@ -284,21 +291,29 @@ html.visor{overflow:hidden}
   <main>
     <section class="card" id="semana"></section>
     <div id="review"></div>
-    <div id="niveles"></div>
+    <div class="plgs">
     <div id="marcador"></div>
-    <section class="card" id="d-peso"><h2>Peso</h2>
+    <details class="card plg" data-p="resumen"><summary><span class="pt1">Resumen de la semana</span><span class="val"></span></summary><div id="wkrev"></div></details>
+    <details class="card plg" data-p="revision" id="d-rev"><summary><span class="pt1">Revisión del plan</span><span class="val"></span></summary><div id="revok"></div></details>
+    </div>
+    <h2 class="gru">Fuerza</h2>
+    <div class="plgs">
+    <div id="niveles"></div>
+    <div id="ejs"></div>
+    <details class="card plg" data-p="cal" id="d-cal"><summary><span class="pt1">¿Aciertas con el RIR?</span><span class="val"></span></summary><div id="calrev"></div></details>
+    </div>
+    <h2 class="gru">Cuerpo</h2>
+    <div class="plgs">
+    <details class="card plg" data-p="peso" id="d-peso"><summary><span class="pt1">Peso</span><span class="val"></span></summary><div>
       <div class="grid2"><label class="fld">Fecha<input type="date" id="wdate"></label><label class="fld">Peso, kg<input type="text" inputmode="decimal" id="wval"></label></div>
       <button class="btn sec" id="wadd">Guardar peso</button>
       <div id="wchart"></div>
-      <details><summary>Semana a semana</summary><p class="sub" id="wfoot"></p><table id="wtable"></table></details></section>
-    <section class="card" id="grasa"></section>
-    <section class="card" id="d-med"><h2>Medidas</h2>
+      <details><summary>Semana a semana</summary><p class="sub" id="wfoot"></p><table id="wtable"></table></details></div></details>
+    <details class="card plg" data-p="grasa" id="d-gra"><summary><span class="pt1">Grasa corporal</span><span class="val"></span></summary><div id="grasa"></div></details>
+    <details class="card plg" data-p="medidas" id="d-med"><summary><span class="pt1">Medidas</span><span class="val"></span></summary><div>
       <div class="grid2"><label class="fld">Fecha<input type="date" id="mdate"></label><label class="fld">Cintura, cm<input type="text" inputmode="decimal" id="mcin"></label><label class="fld">Brazo, cm<input type="text" inputmode="decimal" id="mbra"></label><label class="fld">Pecho, cm<input type="text" inputmode="decimal" id="mpec"></label><label class="fld">Muslo, cm<input type="text" inputmode="decimal" id="mmus"></label></div>
-      <button class="btn sec" id="madd">Guardar medidas</button><p class="sub">La cintura, a la altura del ombligo. El brazo, relajado.</p><table id="mtable"></table></section>
-    <div id="ejs"></div>
-    <details class="card" id="d-rev"><summary>Revisión del plan</summary><div id="revok"></div></details>
-    <details class="card"><summary>Resumen de la semana</summary><div id="wkrev"></div></details>
-    <details class="card" id="d-cal"><summary>¿Aciertas con el RIR?</summary><div id="calrev"></div></details>
+      <button class="btn sec" id="madd">Guardar medidas</button><p class="sub">La cintura, a la altura del ombligo. El brazo, relajado.</p><table id="mtable"></table></div></details>
+    </div>
   </main>
 </section>
 
@@ -313,7 +328,7 @@ html.visor{overflow:hidden}
 <div id="timer"><span id="tlabel">Descanso</span><b id="tval">0:00</b><button class="btn sec" id="tplus">+30 s</button><button class="ib" id="tstop" aria-label="Cerrar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button></div>
 
 <script>'use strict';
-const APP="Mi plan",VERSION="1.16",MARCADOR="https://mi-plan.javiverpe.workers.dev/",CADUCA="2027-08-31";
+const APP="Mi plan",VERSION="1.18",MARCADOR="https://mi-plan.raking.workers.dev/",CADUCA="2027-08-31";
 const LS='plan_ev_v1';
 /* En la app de Android existe window.AppAndroid (guardado propio, exportar y copiar). En el navegador se usa localStorage. */
 const NAT=window.AppAndroid||null;
@@ -1057,6 +1072,7 @@ function cleanDB(d){
   const C=cObj(d.cfg),ac=cObj(C.acep);
   if(okDate(ac.d)&&cNum(ac.v,1,99)!=null)o.cfg.acep={v:Math.round(ac.v),d:ac.d};
   if(['auto','oscuro'].includes(C.tema))o.cfg.tema=C.tema;
+  o.cfg.ab=plgLimpia(C.ab);   /* apartados de Progreso abiertos */
   if(okDate(C.cad))o.cfg.cad=C.cad;   /* aviso de caducidad ya leído: el último día de esa versión de prueba */
   if(okDate(C.rir))o.cfg.rir=C.rir;   /* día en que se leyó qué es el RIR */
   if(C.oculta===true||cArr(cObj(d.profile).scr,20)[10]===true)o.cfg.oculta=true;   /* posición 10: trastorno alimentario, en las preguntas de antes */
@@ -1690,18 +1706,19 @@ function renderProg(){
   const ids=[];if(DB.plan)DB.plan.days.forEach(d=>d.ex.forEach(x=>{if(!ids.includes(x.id))ids.push(x.id)}));
   Object.keys(E).forEach(id=>{if(!ids.includes(id))ids.push(id)});
   const S=ids.map(id=>({id,P:serieEj(id)})).filter(s=>s.P.length>=2);
-  if(!S.length)$('ejs').innerHTML='<section class="card"><h2>Tus ejercicios</h2><p class="sub">Cuando hayas hecho un ejercicio dos veces, aquí verás cómo avanzas.</p></section>';
+  if(!S.length)$('ejs').innerHTML=plg('ejs','Tus ejercicios','','<p class="sub">Cuando hayas hecho un ejercicio dos veces, aquí verás cómo avanzas.</p>');
   else{
     if(!S.some(s=>s.id===progEj))progEj=S.reduce((a,b)=>(E[b.id].u==='kg')-(E[a.id].u==='kg')>0||((E[b.id].u==='kg')===(E[a.id].u==='kg')&&b.P.length>a.P.length)?b:a).id;
     const s=S.find(z=>z.id===progEj),e=E[s.id],P=s.P.slice(-12),a=P[0],b=P[P.length-1],tx=(a.v===b.v?'Sigues en '+dec(r1(b.v))+uniEj(e)+' desde hace ':'De '+dec(r1(a.v))+' a '+dec(r1(b.v))+uniEj(e)+' en ')+tiempoTxt(a.d,b.d);
-    h='<section class="card"><div class="ext"><h2>'+esc(corto(e))+'</h2><p class="exd">'+tx+'</p></div>'+graf(P,e.u==='bw'?' rep.':uniEj(e),e.n+'. '+tx)+'</section>';
+    h='<div class="ext"><h3>'+esc(corto(e))+'</h3><p class="exd">'+tx+'</p></div>'+graf(P,e.u==='bw'?' rep.':uniEj(e),e.n+'. '+tx);
     const O=S.filter(z=>z.id!==progEj);
-    if(O.length)h+='<section class="card lst"><h2>Lo demás</h2>'+(ejTodos?O:O.slice(0,5)).map(z=>{const e=E[z.id],P=z.P.slice(-12),u=e.u==='kg'?' kg':e.u==='s'?' s':' rep.';return '<button class="fila" data-ej="'+z.id+'"><span class="fi">'+esc(corto(e))+'</span><span class="fd">'+dec(r1(P[0].v))+' → <b>'+dec(r1(P[P.length-1].v))+u+'</b></span></button>'}).join('')+(O.length>5?'<button class="lnk" data-ej="*">'+(ejTodos?'Ver menos':'Ver los '+O.length)+'</button>':'')+'</section>';
-    $('ejs').innerHTML=h;
+    if(O.length)h+='<div><h3>Lo demás</h3>'+(ejTodos?O:O.slice(0,5)).map(z=>{const e=E[z.id],P=z.P.slice(-12),u=e.u==='kg'?' kg':e.u==='s'?' s':' rep.';return '<button class="fila" data-ej="'+z.id+'"><span class="fi">'+esc(corto(e))+'</span><span class="fd">'+dec(r1(P[0].v))+' → <b>'+dec(r1(P[P.length-1].v))+u+'</b></span></button>'}).join('')+(O.length>5?'<button class="lnk" data-ej="*">'+(ejTodos?'Ver menos':'Ver los '+O.length)+'</button>':'')+'</div>';
+    $('ejs').innerHTML=plg('ejs','Tus ejercicios',S.length===1?'1':String(S.length),h);
   }
   renderNiv();renderMarc();renderWeek();renderCal();
   /* peso y medidas: fuera si se han ocultado */
-  const oc=sinNum();['d-peso','d-med'].forEach(i=>$(i).style.display=oc?'none':'');renderGrasa();
+  const oc=sinNum(),um=Object.keys(DB.meas).sort().pop(),uw=weeklyMeans().pop();['d-peso','d-med'].forEach(i=>$(i).style.display=oc?'none':'');renderGrasa();
+  plgVal('peso',!oc&&uw?dec(uw.mean.toFixed(1))+' kg':'');plgVal('medidas',!oc&&um?corta(um):'');['resumen','revision','cal'].forEach(k=>plgVal(k,''));plgGrupos();
   if(oc){['wchart','wtable','mtable'].forEach(i=>$(i).innerHTML='');return}
   $('wfoot').textContent=adult()?'Pésate a la misma hora, mejor en ayunas, 3 o 4 días por semana. Cuenta la media de la semana, no un día suelto.':'No hace falta que te peses a menudo: con una vez al mes basta.';
   $('wdate').value=$('wdate').value||t;$('mdate').value=$('mdate').value||t;$('wdate').max=$('mdate').max=t;
@@ -1820,11 +1837,12 @@ const verGrasa=()=>adult()&&!sinNum();
 function ultGrasa(){const L=Object.keys(DB.fat).sort().filter(d=>{const g=grasaEn(d);return g&&g.g!=null});if(!L.length)return null;const d=L[L.length-1];return{d,m:DB.fat[d].m,g:grasaEn(d).g}}
 let grM=3,grV={},grD=null,grSx='',grVer=false;
 function renderGrasa(){
-  const el=$('grasa');if(!el)return;el.style.display=verGrasa()?'':'none';if(!verGrasa()){el.innerHTML='';return}
+  const el=$('grasa');if(!el)return;$('d-gra').style.display=verGrasa()?'':'none';if(!verGrasa()){el.innerHTML='';return}
   const u=ultGrasa(),P=DB.profile;if(!grD){grD=today();grM=u?u.m:3}
   const sx=P.sex||grSx,L=sx?PUNTOS[grM===7?'t':sx]:[];
   const D=Object.keys(DB.fat).sort(),mis=u?D.filter(d=>DB.fat[d].m===u.m&&grasaEn(d)&&grasaEn(d).g!=null):[],ant=mis.length>1?mis[mis.length-2]:null;
-  let h='<h2>Grasa corporal</h2>';
+  plgVal('grasa',u?dec(u.g)+' %':'');
+  let h='';
   if(u)h+='<div><b class="big">'+dec(u.g)+' %</b><p class="sub">'+u.m+' pliegues, '+corta(u.d)+(ant?'. El '+corta(ant)+': '+dec(grasaEn(ant).g)+' %':'')+'</p></div>'+(mis.length>1?graf(mis.slice(-12).map(d=>({d,v:grasaEn(d).g})),' %','Grasa corporal: de '+dec(grasaEn(mis[0]).g)+' a '+dec(u.g)+' %'):'');
   h+='<div class="segs" role="radiogroup" aria-label="Puntos">'+[3,7].map(n=>'<label><input type="radio" name="gr_m" value="'+n+'"'+(grM===n?' checked':'')+'><span class="ot">'+n+' puntos</span></label>').join('')+'</div>';
   if(!P.sex)h+='<label class="fld">Fórmula<select id="gr_sx"><option value="">Elige</option><option value="h"'+(sx==='h'?' selected':'')+'>Hombre</option><option value="m"'+(sx==='m'?' selected':'')+'>Mujer</option></select></label>';
@@ -2021,13 +2039,13 @@ let nivAb={},nivLista='';
 function renderNiv(){
   const el=$('niveles');if(!el)return;if(!adult()){el.innerHTML='';return}
   const D=cObj(DB.niv);el.querySelectorAll('details[data-k]').forEach(x=>nivAb[x.dataset.k]=x.open);
-  if(D.oc){el.innerHTML='<button class="lnk" data-niv="ver">Mostrar mi nivel de fuerza</button>';return}
+  if(D.oc){el.innerHTML=plg('nivel','Tu nivel','Oculto','<button class="lnk" data-niv="ver">Mostrar mi nivel de fuerza</button>');return}
   const R=nivEst(),G=R.G,M=R.M,x0=nivX(),f1=v=>dec(v.toFixed(1)),ab=k=>nivAb[k]?' open':'';
   const barraN=(p,a,b)=>'<div><div class="bar alta"><i style="width:'+Math.max(0,Math.min(100,p)).toFixed(1)+'%"></i></div><div class="ext2"><span>'+a+'</span><span>'+b+'</span></div></div>';
   const elegir='<p>¿Qué nombres prefieres para los niveles?</p><div class="chips"><button class="chip" data-niv="xh">De hombre</button><button class="chip" data-niv="xm">De mujer</button></div>';
-  let h='<section class="card niv">';
+  let h='<div class="niv">';
   if(!R.ok){
-    h+='<h2>Tu nivel de fuerza</h2>'+(x0?'':elegir)+(M.sem<2?'<p>Saldrá cuando hayas entrenado dos semanas distintas, anotando repeticiones y RIR en los ejercicios grandes. Llevas '+M.sem+' de 2.</p>':x0?'<p>Saldrá con dos semanas de '+(G.id==='plano_db'?'press plano con mancuernas':'press de banca')+'. Llevas '+(G.sem||0)+' de 2.</p>':'');
+    h+=(x0?'':elegir)+(M.sem<2?'<p>Saldrá cuando hayas entrenado dos semanas distintas, anotando repeticiones y RIR en los ejercicios grandes. Llevas '+M.sem+' de 2.</p>':x0?'<p>Saldrá con dos semanas de '+(G.id==='plano_db'?'press plano con mancuernas':'press de banca')+'. Llevas '+(G.sem||0)+' de 2.</p>':'');
     const n=nivSinRir();if(n)h+='<p class="sub">En las últimas cuatro semanas hay '+n+(n===1?' serie':' series')+' sin RIR, que no '+(n===1?'cuenta':'cuentan')+'.</p>';
   }else{
     const q=R.p-(R.s-1)*NIVP,pp=Math.floor(Math.abs(R.p)*10+1e-6)/10,cmp=!G.no&&(G.sem>=2),des=R.m0?'que llegaste '+nivA(R.n):'el principio';
@@ -2039,7 +2057,7 @@ function renderNiv(){
   }
   /* los cinco niveles, con su significado y su mito */
   const x=nivLista||x0||'h',mia=x===(x0||'h'),L0=cArr(D.h,200),Y={h:['hombres','un dios'],m:['mujeres','una diosa']}[x];
-  h+='</section><details class="card" data-k="los"'+ab('los')+'><summary>Los cinco niveles</summary><div><p class="sub">Toca uno para ver qué significa. Son personajes de la mitología griega.</p>'
+  h=plg('nivel','Tu nivel',R.ok?nivNom(R.n,R.s):'Pendiente',h+'</div>');let z='<p class="sub">Toca uno para ver qué significa. Son personajes de la mitología griega.</p>'
    +'<div class="chips">'+[['h','Hombres'],['m','Mujeres']].map(z=>'<button class="chip'+(x===z[0]?' on':'')+'" aria-pressed="'+(x===z[0])+'" data-nl="'+z[0]+'">'+z[1]+'</button>').join('')+'</div><div class="cinco">'
    +NIV.map((V,i)=>{const L=mia?L0.map((z,j)=>[z,j]).filter(z=>z[0].n===i):[],k=R.ok&&mia?i===R.n?' es':i<R.n?' ya':'':'';
      return '<details class="nv'+k+'" data-k="nv'+i+'"'+ab('nv'+i)+'><summary><i class="ds">'+(i+1)+'</i><span class="fi">'+nivGral(i,x)+'<span class="sub">'+V[0]+'</span></span>'+(!G.no&&mia?'<span class="mas">'+(i?dec(G.kg[i])+' kg':'Inicio')+'</span>':'')+'</summary><div>'
@@ -2047,8 +2065,8 @@ function renderNiv(){
       +'<p class="sub">'+V[1]+'</p>'+(L.length?'<div class="chips">'+L.map(([z,j])=>'<button class="chip" data-nv="'+j+'">'+nivNom(z.n,z.s)+', '+corta(z.d)+'</button>').join('')+'</div>':'')+'</div></details>'}).join('')+'</div>'
    +(!G.no&&mia?'<p class="sub">Los kilos son de '+(G.id==='banca'?'press de banca':'cada mancuerna en press plano')+', 8 repeticiones con RIR 2.</p>':'')
    +'<h3>Cómo se calcula</h3><ul class="pl"><li><b>Nivel general:</b> tu máximo estimado en press de banca, dividido por tu peso y comparado con adultos sanos de tu edad y tu sexo. No hace falta que pruebes el máximo.</li><li><b>Subniveles:</b> uno por cada '+NIVP+' % de mejora media en los ejercicios grandes. No tienen tope y, al cambiar de nivel general, se vuelve a empezar en 1.</li><li>Cuentan las series con RIR de 0 a 4 y sin dolor. Las gomas no cuentan, porque no tienen kilos.</li><li>Lo conseguido no se pierde, aunque pares unas semanas. Cambiar de ejercicio tampoco te baja.</li><li>Los cortes de cada nivel y el '+NIVP+' % son criterio de la app.</li></ul>'
-   +'<button class="lnk" data-niv="oculta">Ocultar los niveles</button></div></details>';
-  el.innerHTML=h;
+   +'<button class="lnk" data-niv="oculta">Ocultar los niveles</button>';
+  el.innerHTML=h+plg('cinco','Los cinco niveles','',z);
   if(nivNuevo(R))nivLuego();
 }
 /* pantalla completa al empezar y al subir */
@@ -2123,8 +2141,9 @@ function marcMes(m){
   return[h,p,me];
 }
 function marcPuntos(){
-  const l=mondayOf(today()),a=addDays(l,-7),m=l.slice(0,7),n=addDays(m+'-01',-1).slice(0,7),o={s:{},m:{},f:null};
+  const l=mondayOf(today()),a=addDays(l,-7),m=l.slice(0,7),n=addDays(m+'-01',-1).slice(0,7),o={s:{},m:{},f:null,n:null};
   [l,a].forEach(x=>{const v=marcSemana(x);if(v)o.s[x]=v});[m,n].forEach(x=>{const v=marcMes(x);if(v)o.m[x]=v});
+  if(nivOn()){const g=cObj(DB.niv).g;if(g)o.n=[g.n,Math.min(999,g.s),nivX()==='m'?'m':'h']}
   if(marcTodo()&&nivOn()){const G=nivGen(),g=cObj(DB.niv).g;if(!G.no&&G.sem>=2&&g){const r=Math.round(100*G.r/G.K[1]);if(r>=10&&r<=500)o.f=[r,g.n,Math.min(999,g.s),nivX()==='m'?'m':'h']}}
   return o;
 }
@@ -2135,20 +2154,23 @@ const marcVale=()=>NAT&&CADUCA?CADUCA:'';
 const marcFin=()=>'Esta versión de prueba terminó el '+cadTxt()+'. Para volver a competir, instala la nueva: conserva todos tus datos.';
 function marcFilas(){
   const o=marcPuntos(),l=mondayOf(today()),w=o.s[l]||o.s[addDays(l,-7)],m=o.m[l.slice(0,7)],F=[],ss=v=>v[0]+' de '+v[1]+(v[1]===1?' sesión':' sesiones');
+  if(o.n)F.push(['Nivel',nivNom(...o.n)]);
   if(w){F.push([o.s[l]?'Esta semana':'Semana pasada',ss(w)]);F.push(['Series y repeticiones',mil(w[2])+' y '+mil(w[3])]);if(w[4]!=null)F.push(['Kilos',mil(w[4])])}
   if(m){F.push(['Este mes',ss(m)]);if(m[2]!=null)F.push(['Mejora del mes',dec(m[2])+' %'])}
-  if(o.f)F.push(['Fuerza',String(o.f[0])+', '+nivNom(o.f[1],o.f[2],o.f[3])]);return F;
+  if(o.f)F.push(['Fuerza',String(o.f[0])]);return F;
 }
-const marcNota=()=>'Se abre la página del marcador. También van los puntos de la semana y del mes pasados. No se envían tu nombre, tu edad, tu peso ni el nombre del grupo. Las series y repeticiones por encima de tu plan no puntúan.'+(marcTodo()?'':marcMenor()?' Los menores no salen en fuerza, mejora ni kilos.':' Como has marcado la casilla de salud, no sales en fuerza, mejora ni kilos.');
+const marcNota=()=>'Se abre la página del marcador. También van los puntos de la semana y del mes pasados. No se envían tu edad, tu peso ni el nombre del grupo. Las series y repeticiones por encima de tu plan no puntúan.'+(marcTodo()?'':marcMenor()?' Los menores no salen en fuerza, mejora ni kilos.':' Como has marcado la casilla de salud, no sales en fuerza, mejora ni kilos.');
 function marcManda(t){if(NAT){if(!NAT.enviar||!NAT.enviar(t))toast('No se ha podido abrir otra app');return}marcWeb(t)}
 /* ============ GRUPOS DEL MARCADOR (el mismo archivo en «Mi plan» y en «Mi entreno») ============
-   DB.marc = {i letras, k llave al azar que demuestra que esas letras son tuyas, gs:[{c código, n nombre, d llave de quien creó el grupo}]}
+   DB.marc = {i nombre o nick, k llave al azar que demuestra que ese nombre es tuyo, gs:[{c código, n nombre, d llave de quien creó el grupo}]}
    El código (12 símbolos) lo genera la app sin internet: 11 salen de la llave d y el último los comprueba, así que una letra mal copiada se nota.
    El nombre del grupo no se manda al servidor: solo lo saben los móviles y el mensaje de invitación.
    Cada app pone lo suyo: marcOn, marcPuntos, marcFilas, marcCompite, marcNota, marcMenor, marcVale, marcManda y MERR */
 /* funciones y no constantes: los datos se limpian al arrancar, antes de que se lean las constantes de más abajo */
 function marcABC(){return'23456789ABCDEFGHJKMNPQRSTUVWXYZ'}
 function marcMax(){return 5}
+/* nombre o nick: de 2 a 12 letras, números, espacios, puntos o guiones. null si no vale */
+function marcNick(t){t=String(t).normalize('NFC').replace(/\s+/g,' ').trim();return/^[A-Za-z0-9À-ÖØ-öø-ÿ][A-Za-z0-9À-ÖØ-öø-ÿ ._·-]{1,11}$/.test(t)?t:null}
 const marcLlave=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
 function marcBien(c){
   if(typeof c!=='string'||c.length!==12)return false;
@@ -2169,35 +2191,35 @@ function marcSaca(t){
 }
 const marcTexto=g=>'Te invito a mi grupo «'+g.n+'» en el marcador de Mi plan.\n\n1. En la app, abre Progreso y toca Marcador.\n2. Pulsa «Unirme a un grupo» y pega este mensaje entero.\n\nCódigo: '+marcVe(g.c)+'\n\nSi todavía no tienes la app, pídemela.';
 function limpiaMarc(o){
-  if(!o||typeof o!=='object'||typeof o.i!=='string'||!/^[A-ZÑ0-9]{3}$/.test(o.i)||typeof o.k!=='string'||!/^[0-9a-f]{32}$/.test(o.k))return null;
+  if(!o||typeof o!=='object'||typeof o.i!=='string'||marcNick(o.i)!==o.i||typeof o.k!=='string'||!/^[0-9a-f]{32}$/.test(o.k))return null;
   const gs=[];(Array.isArray(o.gs)?o.gs:[]).slice(0,50).forEach(g=>{
     if(!g||typeof g!=='object'||!marcBien(g.c)||gs.length>=marcMax()||gs.some(x=>x.c===g.c))return;
     const x={c:g.c,n:marcNom(typeof g.n==='string'?g.n:'')||'Grupo '+g.c.slice(0,4)};if(typeof g.d==='string'&&/^[0-9a-f]{32}$/.test(g.d))x.d=g.d;gs.push(x)});
   return{i:o.i,k:o.k,gs};
 }
 const marcCad=()=>!!marcVale()&&today()>marcVale();
-function marcAbre(a,gs){
-  const d=DB.marc,o={a,k:d.k,gs:gs||d.gs};
+function marcAbre(a,gs,ad){
+  const d=DB.marc,o={a,k:d.k,gs:gs||d.gs};if(ad)o.ad=1;
   if(a==='publica'){save();o.i=d.i;o.p=marcPuntos();if(!Object.keys(o.p.s).length){toast('Aún no hay nada que publicar');return false}if(marcVale())o.x=marcVale()}
   const u=MARCADOR+'#'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   if(NAT){if(!NAT.abrir||!NAT.abrir(u)){toast('No se ha podido abrir el navegador');return false}return true}
   if(MARCADOR==='muestra'){toast('La muestra solo funciona en la app de Android');return false}
   window.open(u,'_blank','noopener');return true;
 }
-let marcF='',marcAb=false;
+let marcF='';
 function marcForma(){
-  const d=DB.marc,cr=marcF==='crea',L='<label class="fld">Tus tres letras<input type="text" id="mr_i" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(d?d.i:'')+'"></label>';
+  const d=DB.marc,cr=marcF==='crea',L='<label class="fld">Tu nombre o nick<input type="text" id="mr_i" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" value="'+esc(d?d.i:'')+'"></label>';
   const pie=t=>'<p class="'+MERR+'" id="mr_e" role="alert"></p><button class="btn" data-mr="'+(marcF==='letras'?'guarda':marcF==='crea'?'creado':'unido')+'">'+t+'</button><button class="lnk" data-mr="cancela">Cancelar</button>';
   if(marcF==='letras')return L+'<p class="sub">La tabla cambiará cuando vuelvas a publicar.</p>'+pie('Guardar');
   return'<h3>'+(cr?'Crear un grupo':'Unirme a un grupo')+'</h3>'
    +(cr?'<label class="fld">Nombre del grupo<input type="text" id="mr_n" maxlength="24" autocomplete="off" placeholder="Por ejemplo, Gimnasio"></label>'
        :'<label class="fld">Mensaje de invitación o código<textarea id="mr_c" rows="3" maxlength="3000" autocomplete="off" spellcheck="false" placeholder="Pégalo aquí"></textarea></label>')
-   +(d?'':L+'<p class="sub">Todo el grupo verá tus letras y tus puntos.</p>'+(marcMenor()?'<label class="ck"><input type="checkbox" id="mr_f"><span>Mi familia lo sabe y está de acuerdo</span></label>':''))
+   +(d?'':L+'<p class="sub">Todo el grupo verá ese nombre, tu nivel y tus puntos. Hasta 12 letras; no hace falta que sea el de verdad.</p>'+(marcMenor()?'<label class="ck"><input type="checkbox" id="mr_f"><span>Mi familia lo sabe y está de acuerdo</span></label>':''))
    +pie(cr?'Crear grupo':'Unirme');
 }
 function renderMarc(){
   const el=$('marcador');if(!el)return;if(!marcOn()){el.innerHTML='';return}
-  const q=el.querySelector('details');if(q)marcAb=q.open;const d=DB.marc,gs=d?d.gs:[],cad=marcCad(),ELI='<button class="btn" data-mr="crea">Crear un grupo</button><button class="btn sec" data-mr="une">Unirme a un grupo</button>';let h;
+  const d=DB.marc,gs=d?d.gs:[],cad=marcCad(),ELI='<button class="btn" data-mr="crea">Crear un grupo</button><button class="btn sec" data-mr="une">Unirme a un grupo</button>';let h;
   if(marcF)h=marcForma();
   else if(cad&&!gs.length)h='<p>'+marcFin()+'</p>';
   else if(!gs.length)h='<p>Compite en '+marcCompite()+' con quien tú quieras. Crea un grupo y pasa su código, o únete al de otra persona.</p><p class="sub">Es voluntario: si no participas, no se envía nada.</p>'+ELI;
@@ -2206,27 +2228,27 @@ function renderMarc(){
      +(cad?'<p>'+marcFin()+'</p>':'<button class="btn" data-mr="publica">Publicar</button>')+'<button class="btn sec" data-mr="tabla">'+(gs.length>1?'Solo ver las tablas':'Solo ver la tabla')+'</button><p class="sub">'+marcNota()+'</p><h3>'+(gs.length>1?'Tus grupos':'Tu grupo')+'</h3>'
      +gs.map((g,j)=>'<div class="mg"><b>'+esc(g.n)+'</b><span class="sub">Código: '+marcVe(g.c)+(g.d?'<br>Lo creaste tú':'')+'</span><div class="chips">'+[['invita','Invitar'],['admin','Administrar'],['fuera','Salir']].filter(x=>x[0]!=='admin'||g.d).map(x=>'<button class="chip" data-mr="'+x[0]+'" data-j="'+j+'" aria-label="'+x[1]+': '+esc(g.n)+'">'+x[1]+'</button>').join('')+'</div></div>').join('')
      +(gs.length<marcMax()&&!cad?'<div class="mg"><div class="chips"><button class="chip" data-mr="crea">Crear otro grupo</button><button class="chip" data-mr="une">Unirme a otro</button></div></div>':'')
-     +'<div class="mg"><div class="chips"><button class="chip" data-mr="letras">Cambiar mis letras</button><button class="chip" data-mr="sale">Dejar el marcador</button></div></div>';
+     +'<div class="mg"><div class="chips"><button class="chip" data-mr="letras">Cambiar mi nombre</button><button class="chip" data-mr="sale">Dejar el marcador</button></div></div>';
   }
-  el.innerHTML='<details class="card"'+(marcAb?' open':'')+'><summary>Marcador</summary><div>'+h+'</div></details>';
+  el.innerHTML=plg('marc','Marcador',gs.length>1?gs.length+' grupos':gs.length?esc(gs[0].n):'',h);
 }
 async function onMarc(ev){
-  const b=ev.target.closest('[data-mr]');if(!b)return;const a=b.dataset.mr,d=DB.marc,g=d&&d.gs[+b.dataset.j];marcAb=true;
+  const b=ev.target.closest('[data-mr]');if(!b)return;const a=b.dataset.mr,d=DB.marc,g=d&&d.gs[+b.dataset.j];
   if(a==='publica'||a==='tabla'){marcAbre(a);return}
-  if(a==='admin'){marcAbre('tabla',[g]);return}
+  if(a==='admin'){marcAbre('tabla',[g],true);return}
   if(a==='invita'){marcManda(marcTexto(g));return}
   if(a==='crea'||a==='une'||a==='letras'||a==='cancela'){marcF=a==='cancela'?'':a;renderMarc();const c=$(a==='crea'?'mr_n':a==='une'?'mr_c':'mr_i');if(c)c.focus();return}
   if(a==='fuera'){
-    if(!confirm('¿Salir de «'+g.n+'»? Se abrirá la página para borrar tus letras y tus puntos de ese grupo.'+(g.d?' El grupo seguirá, pero nadie podrá administrarlo. Si quieres borrarlo para todos, usa antes «Administrar».':''))||!marcAbre('borra',[g]))return;
+    if(!confirm('¿Salir de «'+g.n+'»? Se abrirá la página para borrar tu nombre y tus puntos de ese grupo.'+(g.d?' El grupo seguirá, pero nadie podrá administrarlo. Si quieres borrarlo para todos, usa antes «Administrar».':''))||!marcAbre('borra',[g]))return;
     d.gs=d.gs.filter(x=>x!==g);if(persist())toast('Has salido del grupo');renderMarc();return}
   if(a==='sale'){
-    if(!confirm('¿Dejar el marcador? Se abrirá la página para borrar tus letras y tus puntos de todos tus grupos.'+(d.gs.some(x=>x.d)?' Los que creaste seguirán, pero nadie podrá administrarlos.':''))||!marcAbre('borra'))return;
+    if(!confirm('¿Dejar el marcador? Se abrirá la página para borrar tu nombre y tus puntos de todos tus grupos.'+(d.gs.some(x=>x.d)?' Los que creaste seguirán, pero nadie podrá administrarlos.':''))||!marcAbre('borra'))return;
     delete DB.marc;if(persist())toast('Has dejado el marcador');renderMarc();return}
-  const e=t=>{$('mr_e').textContent=t},i=$('mr_i')?$('mr_i').value.trim().toUpperCase().normalize('NFC'):d.i,n=$('mr_n')?marcNom($('mr_n').value):'',r=$('mr_c')?marcSaca($('mr_c').value):null;
+  const e=t=>{$('mr_e').textContent=t},i=$('mr_i')?marcNick($('mr_i').value):d.i,n=$('mr_n')?marcNom($('mr_n').value):'',r=$('mr_c')?marcSaca($('mr_c').value):null;
   if(a==='creado'&&!n)return e('Ponle un nombre al grupo.');
   if(a==='unido'&&!r)return e($('mr_c').value.trim()?'Ese código no es correcto. Copia el mensaje de invitación entero y pégalo aquí.':'Pega el mensaje de invitación o escribe el código.');
   if(a==='unido'&&d&&d.gs.some(x=>x.c===r.c))return e('Ya estás en ese grupo.');
-  if(!/^[A-ZÑ0-9]{3}$/.test(i))return e('Pon tres letras o números, sin tildes.');
+  if(!i)return e($('mr_i').value.trim().length<2?'Pon un nombre o un nick de 2 letras o más.':'Ese nombre no vale: usa letras, números, espacios, puntos o guiones.');
   if($('mr_f')&&!$('mr_f').checked)return e('Antes de participar, háblalo con tu familia.');
   let x=null;if(a==='creado'){b.disabled=true;try{const l=marcLlave();x={c:await marcCodigo(l),n,d:l}}catch(z){b.disabled=false;return e('Este dispositivo no ha podido crear el código. Prueba otra vez.')}}
   else if(a==='unido')x={c:r.c,n:r.n||'Grupo '+r.c.slice(0,4)};
@@ -2238,6 +2260,23 @@ function marcWeb(t){
   if(navigator.share){navigator.share({text:t}).catch(()=>{});return}
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Invitación copiada. Pégala en WhatsApp')).catch(()=>toast('No se ha podido copiar. Dicta el código'));
 }
+/* ============ APARTADOS PLEGABLES (el mismo archivo en «Mi plan» y en «Mi entreno») ============
+   Cada apartado de Progreso es <details class="card plg" data-p="clave">. Cerrado, queda una línea con el título y su dato principal.
+   Se recuerda cuáles están abiertos: plgLista() devuelve la lista guardada, y cada app dice dónde */
+const plgAb=k=>plgLista().includes(k);
+const plg=(k,t,v,b,cl)=>'<details class="card plg'+(cl?' '+cl:'')+'" data-p="'+k+'"'+(plgAb(k)?' open':'')+'><summary><span class="pt1">'+t+'</span><span class="val">'+(v||'')+'</span></summary><div>'+b+'</div></details>';
+/* dato de los apartados que están fijos en la página */
+function plgVal(k,v){const d=document.querySelector('details[data-p="'+k+'"]');if(!d)return;d.querySelector('.val').textContent=v||'';d.open=plgAb(k)}
+function plgPon(k,ab){const L=plgLista(),i=L.indexOf(k);if((i>=0)===ab)return false;if(ab)L.push(k);else L.splice(i,1);return true}
+function plgAbre(k){if(plgPon(k,true))persist();const d=document.querySelector('details[data-p="'+k+'"]');if(d)d.open=true;return d}
+/* un grupo sin ningún apartado a la vista no enseña ni su título */
+function plgGrupos(){document.querySelectorAll('.plgs').forEach(g=>{const ve=[...g.querySelectorAll('details.plg')].some(d=>d.style.display!=='none');g.style.display=ve?'':'none';const h=g.previousElementSibling;if(h&&h.classList.contains('gru'))h.style.display=ve?'':'none'})}
+/* «toggle» no sube por la página: se escucha al bajar */
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details[data-p]')||!d.isConnected)return;if(d.open)d.querySelectorAll('.vol').forEach(ajustaVol);if(plgPon(d.dataset.p,d.open))persist()},true);
+/* función y no constante: los datos se limpian al arrancar */
+function plgLimpia(a){return(Array.isArray(a)?a:[]).filter((k,i,L)=>typeof k==='string'&&/^[a-z]{2,8}$/.test(k)&&L.indexOf(k)===i).slice(0,30)}
+/* los apartados abiertos se guardan en los ajustes de este móvil */
+function plgLista(){if(!Array.isArray(DB.cfg.ab))DB.cfg.ab=[];return DB.cfg.ab}
 /* ============ EN QUÉ SE BASA LA APP ============ */
 /* [título, qué se sabe, qué hace la app]. Sin citas, autores, años ni bibliografía: así lo quiere el dueño de la app */
 const EV=[
@@ -3461,13 +3500,13 @@ function ponCopia(d){
   if(!n.profile&&!ns&&!nw)throw new Error('vacío');
   if((DB.profile||Object.keys(DB.sessions).length)&&!confirm('Se borrarán los datos de este dispositivo y se pondrán los de la copia ('+ns+(tot>ns?' de '+tot:'')+' sesiones). ¿Continuar?'))return;
   /* el descargo aceptado y el aspecto son de este móvil; ocultar los números se respeta si estaba en cualquiera de los dos */
-  const c=DB.cfg;if(c.acep)n.cfg.acep=c.acep;else delete n.cfg.acep;if(c.oculta)n.cfg.oculta=true;if(c.tema)n.cfg.tema=c.tema;if(DB.marc&&(!n.marc||!n.marc.gs.length))n.marc=DB.marc;
+  const c=DB.cfg;if(c.acep)n.cfg.acep=c.acep;else delete n.cfg.acep;if(c.oculta)n.cfg.oculta=true;n.cfg.ab=cArr(c.ab,30).slice();if(c.tema)n.cfg.tema=c.tema;if(DB.marc&&(!n.marc||!n.marc.gs.length))n.marc=DB.marc;
   clearTimeout(saveT);DB=n;persist();cur=null;panel=null;porSerie.clear();progEj=null;grV={};grD=null;init();toast('Copia recuperada');
 }
 function renderPriv(){
   $('pv').innerHTML='<section class="card"><h2>Avisos</h2>'+AVISO+'<p class="sub">'+(DB.cfg.acep?'Lo aceptaste el '+corta(DB.cfg.acep.d)+'/'+DB.cfg.acep.d.slice(0,4)+'.':'Aún no lo has aceptado.')+'</p></section>'
    +'<section class="card"><h2>Tus datos</h2><ul class="pl"><li>Se guardan solo en este dispositivo. No hay cuenta, y la app no los envía a nadie por su cuenta.</li><li>Solo salen si tú los envías, los copias o guardas una copia. Quien los reciba, también un asistente de IA, los tratará según sus propias condiciones.</li><li>La app no tiene anuncios ni mide lo que haces.</li><li>Guarda lo que tú escribes: edad, objetivo, entrenamientos y, si quieres, peso, medidas, pliegues, comida y tus respuestas de salud.</li><li>No van cifrados dentro del móvil: quien pueda desbloquearlo puede verlos.</li><li>Puedes borrarlos cuando quieras en Datos.</li>'
-   +(MARCADOR?'<li>Marcador: es voluntario. Al pulsar «Publicar» se abre una página que guarda en un servidor de la Unión Europea tus tres letras, tus puntos y, si sales en Fuerza, el nombre de tu nivel. Los ve quien tenga el código de tus grupos: pásalo solo a gente que conozcas. El nombre del grupo no se envía. Puedes borrarlos cuando quieras; si pasas 60 días sin publicar, se borran solos. Quien creó el grupo puede expulsarte: se borran tus puntos y quedan tus letras en la lista de expulsados.</li>':'')
+   +(MARCADOR?'<li>Marcador: es voluntario. Al pulsar «Publicar» se abre una página que guarda en un servidor de la Unión Europea el nombre o nick que hayas puesto, tu nivel y tus puntos. Los ve quien tenga el código de tus grupos: pásalo solo a gente que conozcas. El nombre del grupo no se envía. Puedes borrarlos cuando quieras; si pasas 60 días sin publicar, se borran solos. Quien creó el grupo puede expulsarte: se borran tus puntos y queda tu nombre en la lista de expulsados.</li>':'')
    +(WEB?'<li>La página está alojada en un servidor de otra empresa, que puede registrar la dirección IP de quien la abre. Lo que escribes no llega a ese servidor.</li>':'<li>No tiene permiso para conectarse a internet.</li>')+'</ul></section>'
    +'<section class="card"><h2>Licencias</h2><p class="sub">Alimentos: contiene datos de BEDCA (AESAN/BEDCA, Base de Datos Española de Composición de Alimentos) y de Open Food Facts (licencia ODbL, opendatacommons.org).</p><p class="sub">Niveles de fuerza: medias de press de banca del Cooper Center Longitudinal Study (Farrell y otros, Journal of Sport and Health Science), con licencia CC BY-NC-ND 4.0 (creativecommons.org).</p><p class="sub">Letra: Barlow. Copyright 2017 The Barlow Project Authors (github.com/jpt/barlow), con licencia SIL Open Font License 1.1 (openfontlicense.org).</p></section>';
 }
@@ -3525,7 +3564,7 @@ function atras(){
   return 0;
 }
 function init(){abreDia(today());vistoDia=curDate;loadSession();tema();curView='';show(DB.plan?'hoy':'perfil')}
-document.addEventListener('click',e=>{if(e.target.closest('#pNiv')){show('prog');$('niveles').scrollIntoView({block:'start'});return}const b=e.target.closest('[data-ir]');if(b){b.dataset.ir==='atras'?atras():show(b.dataset.ir)}});
+document.addEventListener('click',e=>{if(e.target.closest('#pNiv')){show('prog');plgAbre('nivel');$('niveles').scrollIntoView({block:'start'});return}const b=e.target.closest('[data-ir]');if(b){b.dataset.ir==='atras'?atras():show(b.dataset.ir)}});
 document.querySelectorAll('nav.main button').forEach(b=>b.onclick=()=>show(b.dataset.view));
 buildPerfil();
 $('ac-ok').onclick=acepta;$('f_gen').onclick=guardaPerfil;
