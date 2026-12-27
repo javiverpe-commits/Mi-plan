@@ -1,8 +1,8 @@
 # Marcador de «Mi plan»
 
-Tabla de puntos entre conocidos, al estilo de las recreativas. La app abre esta página con un nombre o nick, un nivel y unos puntos; aquí se guardan y se enseña la tabla del grupo.
+Tabla de puntos entre conocidos. La app abre esta página con un nombre o nick, un nivel y unos puntos; aquí se guardan y se enseña la tabla del grupo.
 
-La tabla es un podio de columnas griegas: la altura es el puesto y el casco, el nivel de cada persona en la app.
+Cada persona sale con una barra de discos en proporción a quien va en cabeza, y arriba se ve el puesto propio y lo que falta para alcanzar a la persona de delante.
 
 ## Grupos
 
@@ -32,4 +32,4 @@ Después, cada cambio en este repositorio se pone en marcha solo. El secreto `CL
 - Topes: 100 personas por grupo, 60 peticiones por minuto y 40 grupos nuevos al día.
 - El servidor tira todo lo que no sea un número posible. Lo que no comprueba es si es verdad: cada uno publica lo que ha apuntado.
 
-Letras: Press Start 2P y Barlow, con SIL Open Font License 1.1.
+Letra: Barlow, con SIL Open Font License 1.1.
