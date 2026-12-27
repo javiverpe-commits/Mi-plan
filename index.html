@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Mi plan 1.21. Letra: Barlow, Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow), SIL Open Font License 1.1 (https://openfontlicense.org). -->
+<!-- Mi plan 1.22. Letra: Barlow, Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow), SIL Open Font License 1.1 (https://openfontlicense.org). -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15181e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F09ResgXs88AwgKpeb0BuiwcufhBHK3/K38HtreS3Gw='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NSbZUrm6cWHnBAG9jqVT5r2cw4dK8bv4UM8Y98U5mAA='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Mi plan de entrenamiento</title>
 <meta name="robots" content="noindex,nofollow">
@@ -249,10 +249,23 @@ details.card:not([open]){gap:0}
 .edd .caja{margin:2px 0 12px}.edp{display:flex;flex-direction:column;gap:10px;padding:10px 0}.edn{display:flex;align-items:center;gap:12px}.edn span{flex:1}.edn b{min-width:34px;text-align:center;font:700 28px/1 'Barlow Condensed',sans-serif}.edn .ib{border-color:var(--ink);font-size:24px;line-height:1}
 .edz i{font-style:normal;display:inline-block;min-width:20px;padding:0 5px;border-radius:10px;background:var(--y);color:var(--on);font-size:14px;line-height:20px;text-align:center;margin-left:3px}.edz .chip{padding:4px 11px}.eds{font-weight:600}
 .edf{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5}.edt{text-align:center;padding:12px}#f_borr:empty{display:none}#ed_l h3{margin-top:0}
+/* bienvenida: la historia de Milón */
+.heroe{background:#15181e;color:#fff;padding:calc(34px + env(safe-area-inset-top)) 0 0}.heroe>*{max-width:480px;margin-left:auto;margin-right:auto}
+.heroe h1{font-size:min(26vw,126px);line-height:.95;letter-spacing:-.01em;padding:0 min(5.6vw,27px);overflow-wrap:normal;white-space:nowrap}
+.her3{display:flex;align-items:flex-end;justify-content:space-between;padding:min(8vw,38px) min(2.6vw,12px) 0}.her3 svg{display:block;height:auto}.her3 svg:nth-child(1){width:22.7%}.her3 svg:nth-child(2){width:33.2%}.her3 svg:nth-child(3){width:44%}
+#hola{min-height:calc(100vh - 28px);min-height:calc(100dvh - 28px - env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.hist{flex:1;width:100%;max-width:480px;margin:0 auto;padding:26px 24px 0;display:flex;flex-direction:column;gap:15px;font-size:19px;line-height:1.42}
+.hist .her1{font:700 26px/1.16 'Barlow Condensed',Barlow,system-ui,sans-serif}.hist .sub{font-size:16px}.hist .btn{margin-top:auto;min-height:56px;font-size:19px}
+body.enhola:not(.soloinst) #inst{display:none}
+#inst .heroe{margin:calc(-14px - env(safe-area-inset-top)) calc(50% - 50vw) 14px}body:not(.soloinst) #inst .heroe{display:none}
+a.btn{text-decoration:none;color:var(--on)}
 </style>
 </head>
 <body class="sinnav">
 <div id="inst"></div>
+
+<section class="view" id="v-hola"><div id="hola"></div></section>
+<section class="view" id="v-muda"><header class="cab atr"><button class="ib" data-ir="atras" aria-label="Volver"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1>Pasarme a Milónidas</h1></header><main id="muda"></main></section>
 
 <section class="view" id="v-ini">
   <header class="cab"><div><span class="sub">Mi plan</span><h1>Antes de empezar</h1></div></header>
@@ -278,7 +291,7 @@ details.card:not([open]){gap:0}
     <div id="perfil"></div>
     <div id="f_msg"></div>
     <button class="btn" id="f_gen">Crear mi plan</button>
-    <p class="sub pie" id="f_copia">¿Ya usabas la app en otro móvil? <button class="lnk" data-ir="datos">Recuperar una copia</button></p>
+    <p class="sub pie" id="f_copia">¿Vienes de Mi plan o de otro móvil? <button class="lnk" data-ir="datos">Recuperar una copia</button></p>
   </main>
 </section>
 
@@ -340,7 +353,7 @@ details.card:not([open]){gap:0}
 <div id="timer"><span id="tlabel">Descanso</span><b id="tval">0:00</b><button class="btn sec" id="tplus">+30 s</button><button class="ib" id="tstop" aria-label="Cerrar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button></div>
 
 <script>'use strict';
-const APP="Mi plan",VERSION="1.21",MARCADOR="https://mi-plan.raking.workers.dev/",CADUCA="2027-08-31";
+const APP="Mi plan",VERSION="1.22",MARCADOR="https://mi-plan.raking.workers.dev/",CADUCA="2027-08-31",MUDA="https://milonidas.app/";
 const LS='plan_ev_v1';
 /* En la app de Android existe window.AppAndroid (guardado propio, exportar y copiar). En el navegador se usa localStorage. */
 const NAT=window.AppAndroid||null;
@@ -1287,6 +1300,7 @@ function cleanDB(d){
   /* ajustes de este móvil: descargo aceptado (versión y día), aspecto y ocultar peso y calorías */
   const C=cObj(d.cfg),ac=cObj(C.acep);
   if(okDate(ac.d)&&cNum(ac.v,1,99)!=null)o.cfg.acep={v:Math.round(ac.v),d:ac.d};
+  if(C.hola===true)o.cfg.hola=true;   /* bienvenida ya vista en este móvil */
   if(['auto','oscuro'].includes(C.tema))o.cfg.tema=C.tema;
   o.cfg.ab=plgLimpia(C.ab);   /* apartados de Progreso abiertos */
   if(C.ncomp===true)o.cfg.ncomp=true;   /* botón de Competición quitado */
@@ -2757,7 +2771,7 @@ function marcFilas(){
 }
 const marcNota=()=>'Se abre la página del marcador. También van los puntos de la semana y del mes pasados. No se envían tu edad, tu peso ni el nombre del grupo. Las series y repeticiones por encima de tu plan no puntúan, ni lo que añades fuera de él.'+(planMio()?' Como el plan lo has hecho tú, puntúan como mucho las series que te pondría la app, hasta 15 repeticiones cada una.':'')+(marcTodo()?'':marcMenor()?' Los menores no salen en fuerza, mejora ni kilos.':' Como has marcado la casilla de salud, no sales en fuerza, mejora ni kilos.');
 function marcManda(t){if(NAT){if(!NAT.enviar||!NAT.enviar(t))toast('No se ha podido abrir otra app');return}marcWeb(t)}
-/* ============ GRUPOS DEL MARCADOR (el mismo archivo en «Mi plan» y en «Mi entreno») ============
+/* ============ GRUPOS DEL MARCADOR (el mismo archivo en Milónidas y en «Mi entreno») ============
    DB.marc = {i nombre o nick, k llave al azar que demuestra que ese nombre es tuyo, gs:[{c código, n nombre, d llave de quien creó el grupo}]}
    El código (12 símbolos) lo genera la app sin internet: 11 salen de la llave d y el último los comprueba, así que una letra mal copiada se nota.
    El nombre del grupo no se manda al servidor: solo lo saben los móviles y el mensaje de invitación.
@@ -2785,7 +2799,7 @@ function marcSaca(t){
   if(!c){const x=T.replace(/[^0-9A-Z]/g,'');if(marcBien(x))c=x}
   if(!c)return null;const n=t.match(/«([^«»\n]{1,60})»/);return{c,n:n?marcNom(n[1]):''};
 }
-const marcTexto=g=>'Te invito a mi grupo «'+g.n+'» en el marcador de Mi plan.\n\n1. En la app, pulsa Competición, arriba a la derecha.\n2. Pulsa «Unirme a un grupo» y pega este mensaje entero.\n\nCódigo: '+marcVe(g.c)+'\n\nSi todavía no tienes la app, pídemela.';
+const marcTexto=g=>'Te invito a mi grupo «'+g.n+'» de Milónidas.\n\n1. En la app, pulsa Competición, arriba a la derecha.\n2. Pulsa «Unirme a un grupo» y pega este mensaje entero.\n\nCódigo: '+marcVe(g.c)+'\n\nSi todavía no tienes la app, pídemela.';
 function limpiaMarc(o){
   if(!o||typeof o!=='object'||typeof o.i!=='string'||marcNick(o.i)!==o.i||typeof o.k!=='string'||!/^[0-9a-f]{32}$/.test(o.k))return null;
   const gs=[];(Array.isArray(o.gs)?o.gs:[]).slice(0,50).forEach(g=>{
@@ -3990,6 +4004,42 @@ function genPlan(P,ya){
   toast('Plan creado');show('plan');return true;
 }
 
+
+/* ============ BIENVENIDA: quiénes son los Milónidas ============
+   El texto está cerrado: no cambiarlo sin preguntar al autor. Sale una vez en cada móvil (cfg.hola) y se puede releer en Datos.
+   El dibujo (img/milon.py) es propio: la misma persona, cada vez más corpulenta, con un ternero, un novillo y un toro a hombros */
+const MILON='';
+const heroe=()=>'<div class="heroe"><h1>'+APP+'</h1><div class="her3" role="img" aria-label="La misma persona tres veces. Carga un ternero, luego un novillo y al final un toro, y cada vez es más fuerte.">'+MILON+'</div></div>';
+function renderHola(){
+  const ya=!!DB.cfg.hola;
+  $('hola').innerHTML=heroe()+'<div class="hist"><p class="her1">Milón de Crotona ganó seis veces los Juegos Olímpicos. Nadie en Grecia era más fuerte que él.</p><p>Empezó cargando un ternero a diario. El ternero era cada vez más pesado y Milón más fuerte.</p><p>Somos los Milónidas, descendientes de Milón. Cada vez levantamos más peso y nos hacemos más fuertes.</p>'
+   +(!ya&&(DB.profile||aceptado())?'<p class="sub">Mi plan se llama ahora Milónidas. Tu plan y lo que has apuntado siguen aquí.</p>':'')
+   +'<button class="btn" data-hola="1">'+(ya?'Volver':'Únete a nosotros')+'</button></div>';
+}
+function holaOk(){if(DB.cfg.hola){show('datos');return}DB.cfg.hola=true;persist();show(DB.plan?'hoy':'perfil')}
+function onHola(ev){if(ev.target.closest('[data-hola]'))holaOk()}
+
+/* ============ MUDANZA ============
+   MUDA solo lleva algo en la última versión de la página antigua: la dirección de la nueva. Los datos se pasan con una copia,
+   porque el navegador guarda los de cada dirección por separado */
+const mudaDir=()=>MUDA.replace(/^https:\/\/|\/$/g,'');
+const mudaAviso=()=>'<div class="alert w"><b>Mi plan se llama ahora Milónidas y cambia de dirección.</b> Pásate: tus datos van contigo. <button class="lnk" data-cad="muda">Cómo pasarme</button></div>';
+function mudaInst(el){
+  el.innerHTML='<section class="card"><h2>Mi plan se llama ahora Milónidas</h2>'+(ICONO?'<p>La app está en una dirección nueva. Abre '+(IOS?'Safari':'el navegador')+' y entra en <b>'+mudaDir()+'</b>. Después puedes quitar esta.</p>':'<p>La app está en una dirección nueva.</p><a class="btn" href="'+MUDA+'">Abrir '+mudaDir()+'</a>')+'</section>';document.body.classList.add('soloinst');
+}
+function renderMuda(){
+  $('muda').innerHTML='<section class="card"><p>Es la misma app, con otro nombre y otra dirección. Aquí ya no habrá versiones nuevas.</p></section>'
+   +'<section class="card"><h2>1. Guarda una copia</h2><p>Lleva tu plan y todo lo que has apuntado.'+(IOS?' Elige «Guardar en Archivos».':'')+'</p><button class="btn" data-mu="copia">Guardar una copia</button><p class="sub">Última copia: '+esc(haceTxt(DB.lastExport).toLowerCase())+'.</p></section>'
+   +'<section class="card"><h2>2. Abre la app nueva</h2><p>'+(IOS?'En Safari':'En el navegador')+', entra en <b>'+mudaDir()+'</b> y sigue los pasos para ponerla en la pantalla de inicio.</p><button class="btn sec" data-mu="dir">Copiar la dirección</button></section>'
+   +'<section class="card"><h2>3. Recupera la copia</h2><p>Abre Milónidas desde su icono. En Perfil, pulsa «Recuperar una copia» y elige el archivo que has guardado.</p></section>'
+   +'<section class="card"><h2>4. Quita la app antigua</h2><p>Hazlo solo cuando veas tus datos en la nueva: al quitarla se borra lo que hay aquí.</p></section>';
+}
+function onMuda(ev){
+  const b=ev.target.closest('[data-mu]');if(!b)return;
+  if(b.dataset.mu==='dir'){(navigator.clipboard?navigator.clipboard.writeText(MUDA):Promise.reject()).then(()=>toast('Dirección copiada. Pégala en '+(IOS?'Safari':'el navegador'))).catch(()=>toast('Escríbela a mano: '+mudaDir()));return}
+  save();const d=today();dl(FICH+d+'.json',JSON.stringify(Object.assign({},DB,{lastExport:d}),null,1),'application/json',()=>{DB.lastExport=d;persist();if(curView==='muda')renderMuda()});
+}
+
 /* ============ AJUSTES, COPIAS Y PRIVACIDAD ============ */
 const haceTxt=d=>{if(!d)return 'Ninguna';const n=dd(d,today());return n<=0?'Hoy':n===1?'Ayer':'Hace '+n+' días'};
 function renderDatos(){
@@ -3997,7 +4047,7 @@ function renderDatos(){
   renderCopia();$('d-res').style.display=DB.plan?'':'none';if(DB.plan)renderWeek();$('equipcard').style.display=P?'':'none';if(P)renderEquip();
   $('aj').innerHTML='<section class="card"><h2>Aspecto</h2>'+elige('tema',[['claro','Claro'],['oscuro','Oscuro'],['auto','Como el móvil']],'segs')
     +(P&&!menor(P)?'<label class="ck"><input type="checkbox" id="aj_oc"'+(sinNum()?' checked':'')+'><span>Ocultar peso, grasa y calorías</span></label>':'')+(marcOn()&&DB.plan&&!DB.marc?'<label class="ck"><input type="checkbox" id="aj_co"'+(DB.cfg.ncomp?'':' checked')+'><span>Mostrar el botón de Competición</span></label>':'')+'</section>'
-    +'<div class="lista">'+f('priv','Privacidad y avisos')+f('evid','En qué se basa la app')+f('borra','Borrar todos mis datos')+'</div><p class="sub pie">'+APP+' '+VERSION+(cadOn()?'. Versión de prueba, hasta el '+cadTxt()+'.':'')+'</p>';
+    +'<div class="lista">'+(MUDA?f('muda','Pasarme a Milónidas'):f('hola','Quiénes somos los Milónidas'))+f('priv','Privacidad y avisos')+f('evid','En qué se basa la app')+f('borra','Borrar todos mis datos')+'</div><p class="sub pie">'+APP+' '+VERSION+(cadOn()?'. Versión de prueba, hasta el '+cadTxt()+'.':'')+'</p>';
   pon('tema',DB.cfg.tema||'claro');
 }
 function onAjustes(ev){const b=ev.target.closest('[data-aj]');if(!b)return;if(b.dataset.aj==='borra')borraTodo();else show(b.dataset.aj)}
@@ -4046,7 +4096,7 @@ function dl(name,text,type,cb){if(NAT){dlCb=cb||null;NAT.guardar(name,type,text)
     if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(()=>{toast('Archivo listo');if(cb)cb()}).catch(()=>toast('No se ha guardado el archivo'));return}
   }catch(e){}}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Archivo descargado');if(cb)cb()}
-const FICH='mi_plan_';
+const FICH=MUDA?'mi_plan_':'milonidas_';
 async function exporta(){
   save();const d=today(),txt=JSON.stringify(Object.assign({},DB,{lastExport:d}),null,1),fin=()=>{DB.lastExport=d;persist();if(curView==='datos')renderDatos()};
   const con=$('cp_con')&&$('cp_con').checked;
@@ -4116,7 +4166,7 @@ function ponCopia(d){
   if(!n.profile&&!ns&&!nw){fuera();throw new Error('vacío')}
   if((DB.profile||Object.keys(DB.sessions).length)&&!confirm('Se borrarán los datos de este dispositivo y se pondrán los de la copia ('+ns+(tot>ns?' de '+tot:'')+' sesiones). ¿Continuar?')){fuera();return}
   /* el descargo aceptado y el aspecto son de este móvil; ocultar los números se respeta si estaba en cualquiera de los dos */
-  const c=DB.cfg;if(c.acep)n.cfg.acep=c.acep;else delete n.cfg.acep;if(c.oculta)n.cfg.oculta=true;n.cfg.ab=cArr(c.ab,30).slice();if(c.tema)n.cfg.tema=c.tema;if(DB.marc&&(!n.marc||!n.marc.gs.length))n.marc=DB.marc;
+  const c=DB.cfg;if(c.hola)n.cfg.hola=true;else delete n.cfg.hola;if(c.acep)n.cfg.acep=c.acep;else delete n.cfg.acep;if(c.oculta)n.cfg.oculta=true;n.cfg.ab=cArr(c.ab,30).slice();if(c.tema)n.cfg.tema=c.tema;if(DB.marc&&(!n.marc||!n.marc.gs.length))n.marc=DB.marc;
   clearTimeout(saveT);DB=n;persist();cur=null;panel=null;porSerie.clear();progEj=null;grV={};grD=null;init();toast('Copia recuperada');
 }
 function renderPriv(){
@@ -4134,24 +4184,26 @@ const cadTxt=()=>+CADUCA.slice(8)+' de '+MESL[+CADUCA.slice(5,7)-1]+' de '+CADUC
 const cadEstado=()=>!cadOn()?0:today()>CADUCA?2:dd(today(),CADUCA)<=14?1:0;
 function renderCad(){
   const e=cadEstado(),el=$('cad'),ve=PRINC.includes(curView)&&(e===2||(e===1&&DB.cfg.cad!==CADUCA));
+  if(MUDA){el.innerHTML=['hoy','perfil','datos'].includes(curView)?mudaAviso():'';return}
   el.innerHTML=!ve?'':'<div class="alert w">'+(e===1
     ?'<b>Esta versión de prueba vale hasta el '+cadTxt()+'.</b> Pide la nueva a quien te pasó la app: se instala encima y conserva tus datos. <button class="lnk" data-cad="1">Entendido</button>'
     :'<b>Esta versión de prueba terminó el '+cadTxt()+'.</b> Puedes seguir usándola, pero el marcador está cerrado. Pide la nueva a quien te pasó la app: se instala encima y conserva tus datos.')+'</div>';
 }
-function onCad(ev){if(!ev.target.closest('[data-cad]'))return;DB.cfg.cad=CADUCA;persist();renderCad()}
+function onCad(ev){const b=ev.target.closest('[data-cad]');if(!b)return;if(b.dataset.cad==='muda'){show('muda');return}DB.cfg.cad=CADUCA;persist();renderCad()}
 
 /* ============ NAVEGACIÓN ============ */
-const VISTAS={ini:renderIni,perfil:renderPerfil,plan:renderPlan,hoy:()=>{if(!cur)loadSession();renderHoy()},comida:renderFood,prog:renderProg,comp:renderMarc,datos:renderDatos,priv:renderPriv,evid:renderEvid,edit:renderEdit};
+const VISTAS={hola:renderHola,muda:renderMuda,ini:renderIni,perfil:renderPerfil,plan:renderPlan,hoy:()=>{if(!cur)loadSession();renderHoy()},comida:renderFood,prog:renderProg,comp:renderMarc,datos:renderDatos,priv:renderPriv,evid:renderEvid,edit:renderEdit};
 const PRINC=['perfil','plan','hoy','comida','prog','comp','datos'];
 function show(v){
   if(curView==='hoy')save();
   if(curView==='perfil'&&v!=='perfil'&&sucio&&DB.plan)toast('Los cambios de Perfil no se han guardado');
-  if(!aceptado()&&!['ini','priv'].includes(v))v='ini';
+  if(!MUDA&&!DB.cfg.hola&&v!=='priv')v='hola';
+  else if(!aceptado()&&!['ini','priv','muda','hola'].includes(v))v='ini';
   else if(!DB.plan&&['plan','hoy','comida','prog','comp'].includes(v)){if(curView)toast('Primero, crea tu plan');v='perfil'}
   curView=v;
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('nav.main button').forEach(b=>{const on=b.dataset.view===v;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  document.body.classList.toggle('sinnav',!PRINC.includes(v));
+  document.body.classList.toggle('sinnav',!PRINC.includes(v));document.body.classList.toggle('enhola',v==='hola');
   VISTAS[v]();updTop();renderCad();
   window.scrollTo(0,0);if(v==='hoy')nivLuego();
   const n=$('nav'),b=n.querySelector('.on');if(b&&n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2;
@@ -4174,9 +4226,10 @@ function atras(){
   if(subeOn){nivCierra();return 1}
   if(visor.on){visor.cierra();return 1}
   if(curView==='edit'){if(ed.crea){ed.crea=false;edBusca()}else if(ed.k!=null){ed=edLimpio();renderEdit()}else show(DB.plan?'plan':'perfil');return 1}
-  if(curView==='ini')return 0;
+  if(curView==='ini'||(curView==='hola'&&!DB.cfg.hola))return 0;
   if(curView==='priv'&&!aceptado()){show('ini');return 1}
-  if(['priv','evid'].includes(curView)){show('datos');return 1}
+  if(['priv','evid','hola'].includes(curView)){show('datos');return 1}
+  if(curView==='muda'){show(DB.plan?'hoy':'perfil');return 1}
   if(DB.plan&&curView!=='hoy'){show('hoy');return 1}
   if(!DB.plan&&curView==='datos'){show('perfil');return 1}
   return 0;
@@ -4185,7 +4238,7 @@ function init(){abreDia(today());vistoDia=curDate;loadSession();tema();curView='
 document.addEventListener('click',e=>{if(e.target.closest('#pNiv')){show('prog');return}const b=e.target.closest('[data-ir]');if(b){b.dataset.ir==='atras'?atras():show(b.dataset.ir)}});
 document.querySelectorAll('nav.main button').forEach(b=>b.onclick=()=>show(b.dataset.view));
 buildPerfil();
-$('ac-ok').onclick=acepta;$('f_gen').onclick=guardaPerfil;
+$('ac-ok').onclick=acepta;$('hola').addEventListener('click',onHola);$('muda').addEventListener('click',onMuda);$('f_gen').onclick=guardaPerfil;
 $('f_borr').addEventListener('click',e=>{if(e.target.closest('[data-act=edsigue]'))abreEditor()});
 $('edit').addEventListener('click',edClick);$('edit').addEventListener('change',edCambio);$('edit').addEventListener('input',e=>{if(e.target.id==='ed_q'){ed.q=e.target.value;edLista()}});
 $('perfil').addEventListener('change',()=>{sucio=true;updPerfil()});
@@ -4207,9 +4260,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else
 if(window.matchMedia){const m=matchMedia('(prefers-color-scheme: dark)');if(m.addEventListener)m.addEventListener('change',tema)}
 /* ============ INSTALAR LA VERSIÓN WEB ============ */
 function renderInst(){
-  const el=$('inst');if(!el||!WEB||ICONO)return;
+  const el=$('inst');if(!el||!WEB)return;if(MUDA){if(!DB.profile)mudaInst(el);return}
+  if(ICONO)return;
   const and=/Android/.test(UA);if(!IOS&&!and)return;
-  let h='<section class="card"><h2>Ponla en tu pantalla de inicio</h2>';
+  let h=(IOS?heroe():'')+'<section class="card"><h2>Ponla en tu pantalla de inicio</h2>';
   if(IOS){
     if(/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|FBAN|FBAV|Instagram/.test(UA))h+='<div class="alert w">Abre este mismo enlace en <b>Safari</b> y sigue allí los pasos.</div>';
     h+='<ol class="pl"><li>Pulsa <b>Compartir</b>: el cuadrado con una flecha hacia arriba. Si no lo ves, está dentro del botón de los tres puntos.</li><li>Baja y elige <b>Añadir a pantalla de inicio</b>.</li><li>Si sale «Abrir como app web», déjalo activado. Pulsa <b>Añadir</b>.</li><li>Cierra Safari y abre <b>'+APP+'</b> desde su icono.</li></ol>'
