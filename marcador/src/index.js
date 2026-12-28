@@ -1,4 +1,4 @@
-/* Marcador de «Mi plan»: recibe un nombre o nick, un nivel y unos puntos, los guarda en la Unión Europea y devuelve la tabla del grupo.
+/* Competición de Milónidas: recibe un nombre o nick, un nivel y unos resultados, los guarda en la Unión Europea y devuelve la tabla del grupo.
    No guarda el nombre del grupo, edades, pesos, correos ni direcciones IP.
    Cada grupo tiene un código que genera la app: 11 símbolos que salen de la llave de quien lo crea y uno de comprobación.
    Quien tiene esa llave demuestra que el grupo es suyo sin que aquí se guarde nada. CLAVES (secreto) son las claves de los grupos de antes. */
@@ -35,22 +35,21 @@ export async function codigoDe(d) {
   return c + ABC[t % 31];
 }
 
-/* deja solo números dentro de lo posible. Lo demás se tira */
+/* deja solo números dentro de lo posible. Lo demás se tira.
+   Versión 2: m = {mes: [sesiones hechas, previstas hasta hoy, previstas por semana, mejora en tres meses]}, z = [press de banca, flexiones, sexo], con null en lo que no haga, n = nivel.
+   Las apps de antes (sin v) mandan también semanas, kilos, series, repeticiones y otra mejora y otra fuerza: de ahí solo se guarda la constancia */
 export function limpia(p, ahora) {
-  p = obj(p); const r = { s: {}, m: {}, f: null, n: null }, hoy = lunes(ahora), max = txt(Date.parse(hoy) + 7 * DIA), min = txt(Date.parse(hoy) - 14 * DIA);
+  p = obj(p); const v2 = p.v === 2, r = { v: v2 ? 2 : 1, c: {}, z: null, n: null }, hoy = lunes(ahora), max = txt(Date.parse(hoy) + 7 * DIA), min = txt(Date.parse(hoy) - 14 * DIA);
   const meses = new Set([hoy, max, min].map(x => x.slice(0, 7))); meses.add(txt(Date.parse(hoy.slice(0, 7) + '-01') - DIA).slice(0, 7));
-  for (const [k, v] of Object.entries(obj(p.s)).slice(0, 4)) {
-    if (!esFecha(k) || lunes(Date.parse(k)) !== k || k < min || k > max || !Array.isArray(v)) continue;
-    const pl = ent(v[1], 1, 7), h = pl == null ? null : ent(v[0], 0, pl), se = ent(v[2], 0, 400), re = ent(v[3], 0, 9000), kg = v[4] == null ? null : ent(v[4], 0, 400000);
-    if (h != null && se != null && re != null) r.s[k] = [h, pl, se, re, kg];
-  }
+  let sem = null, ult = '';
+  if (!v2) for (const [k, v] of Object.entries(obj(p.s)).slice(0, 4)) if (esFecha(k) && k >= min && k <= max && k > ult && Array.isArray(v) && ent(v[1], 1, 7) != null) { sem = v[1]; ult = k; }
   for (const [k, v] of Object.entries(obj(p.m)).slice(0, 4)) {
     if (!/^\d{4}-\d\d$/.test(k) || !meses.has(k) || !Array.isArray(v)) continue;
-    const pl = ent(v[1], 1, 42), h = pl == null ? null : ent(v[0], 0, pl); if (h != null) r.m[k] = [h, pl, v[2] == null ? null : num(v[2], 0, 60)];
+    const pl = ent(v[1], 1, 42), h = pl == null ? null : ent(v[0], 0, pl); if (h != null) r.c[k] = [h, pl, v2 ? ent(v[2], 1, 7) : sem, v2 && v[3] != null ? num(v[3], 0, 100) : null];
   }
-  if (Array.isArray(p.f)) { const x = ent(p.f[0], 10, 500), n = ent(p.f[1], 0, 4), s = ent(p.f[2], 1, 999), g = p.f[3] === 'm' ? 'm' : p.f[3] === 'h' ? 'h' : null; if (x != null && n != null && s != null && g) r.f = [x, n, s, g]; }
+  if (v2 && Array.isArray(p.z)) { const x = ent(p.z[0], 10, 500), y = ent(p.z[1], 10, 500), g = p.z[2] === 'm' || p.z[2] === 'h' ? p.z[2] : null; if ((x != null || y != null) && g) r.z = [x, y, g]; }
   if (Array.isArray(p.n)) { const n = ent(p.n[0], 0, 4), s = ent(p.n[1], 1, 999), g = p.n[2] === 'm' || p.n[2] === 'h' ? p.n[2] : null; if (n != null && s != null && g) r.n = [n, s, g]; }
-  return Object.keys(r.s).length ? r : null;
+  return Object.keys(r.c).length || r.z || sem ? r : null;
 }
 
 /* un objeto por grupo: los grupos no comparten nada. Las tablas se crean al publicar por primera vez, no al preguntar por un código */
@@ -70,7 +69,7 @@ export class Grupo extends DurableObject {
   async vacia() { await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); this.hay = false; }
   limpiaViejo(t) {
     for (const j of this.sql.exec('SELECT id FROM jug WHERE act < ?', t - CADUCA * DIA).toArray()) this.borraUno(j.id);
-    this.sql.exec("DELETE FROM pts WHERE per LIKE 's%' AND per < ?", 's' + txt(t - 21 * DIA)); this.sql.exec("DELETE FROM pts WHERE per LIKE 'm%' AND per < ?", 'm' + txt(t - 70 * DIA).slice(0, 7));
+    this.sql.exec("DELETE FROM pts WHERE per LIKE 's%' AND per < ?", 's' + txt(t - 21 * DIA)); for (const x of ['m', 'c']) this.sql.exec('DELETE FROM pts WHERE per LIKE ? AND per < ?', x + '%', x + txt(t - 70 * DIA).slice(0, 7));
   }
   /* despertador: borra a quien lleva 60 días sin publicar y, si no queda nadie, el grupo entero */
   async alarm() {
@@ -86,17 +85,21 @@ export class Grupo extends DurableObject {
     const t = Date.now(); this.limpiaViejo(t);
     const q = llano(i); if (this.sql.exec('SELECT id, i FROM jug').toArray().some(j => j.id !== id && llano(j.i) === q)) return { mal: 'letras' };
     if (!this.uno('SELECT id FROM jug WHERE id = ?', id) && this.uno('SELECT COUNT(*) n FROM jug').n >= MAXJ) return { mal: 'lleno' };
-    this.sql.exec('INSERT INTO jug(id, i, act, f) VALUES(?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET i = excluded.i, act = excluded.act, f = excluded.f', id, i, t, p.f || p.n ? JSON.stringify({ f: p.f, n: p.n }) : null);
-    for (const [k, v] of Object.entries(p.s)) this.pon(id, 's' + k, v); for (const [k, v] of Object.entries(p.m)) this.pon(id, 'm' + k, v);
+    this.sql.exec('INSERT INTO jug(id, i, act, f) VALUES(?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET i = excluded.i, act = excluded.act, f = excluded.f', id, i, t, JSON.stringify({ v: p.v, z: p.z, n: p.n }));
+    this.sql.exec("DELETE FROM pts WHERE id = ? AND per NOT LIKE 'c%'", id); for (const [k, v] of Object.entries(p.c)) this.pon(id, 'c' + k, v);   // lo de antes de esa persona (semanas y kilos) ya no hace falta
     if (await this.ctx.storage.getAlarm() == null) await this.ctx.storage.setAlarm(t + CADUCA * DIA + 36e5);
     return this.ve(id);
   }
   pon(id, per, v) { this.sql.exec('INSERT INTO pts(id, per, v) VALUES(?, ?, ?) ON CONFLICT(id, per) DO UPDATE SET v = excluded.v', id, per, JSON.stringify(v)); }
+  /* c: constancia y mejora por meses; z: fuerza; n: nivel; a: último día que publicó; o: publicó con una app de antes de la versión 2 */
   ve(id) {
-    const t = Date.now(), J = new Map(); if (!this.hay) return { j: [], hoy: lunes(t) };
-    for (const j of this.sql.exec('SELECT id, i, f FROM jug WHERE act >= ? ORDER BY i', t - CADUCA * DIA)) { const v = j.f ? JSON.parse(j.f) : null, a = Array.isArray(v); J.set(j.id, { i: j.i, yo: j.id === id ? 1 : 0, f: a ? v : v && v.f, n: a ? v.slice(1) : v && v.n, s: {}, m: {} }); }   // hasta la 1.16, la columna guardaba solo la fuerza
-    for (const x of this.sql.exec('SELECT id, per, v FROM pts')) { const j = J.get(x.id); if (j) j[x.per[0]][x.per.slice(1)] = JSON.parse(x.v); }
-    return { j: [...J.values()], hoy: lunes(t) };
+    const t = Date.now(), J = new Map(), viejo = {}; if (!this.hay) return { j: [], hoy: lunes(t), dia: txt(t) };
+    for (const j of this.sql.exec('SELECT id, i, act, f FROM jug WHERE act >= ? ORDER BY i', t - CADUCA * DIA)) { const v = j.f ? JSON.parse(j.f) : null, a = Array.isArray(v), o = !v || v.v !== 2; J.set(j.id, { i: j.i, yo: j.id === id ? 1 : 0, o: o ? 1 : 0, a: txt(j.act), z: o ? null : v.z, n: a ? v.slice(1) : v && v.n, c: {} }); }   // hasta la 1.16, la columna guardaba solo la fuerza
+    for (const x of this.sql.exec('SELECT id, per, v FROM pts ORDER BY per')) {   // primero «c», luego «m» y «s»: lo guardado antes de la versión 2 solo rellena huecos
+      const j = J.get(x.id), k = x.per.slice(1); if (!j) continue; const v = JSON.parse(x.v);
+      if (x.per[0] === 'c') j.c[k] = v; else if (x.per[0] === 'm') { if (!j.c[k]) (viejo[x.id] ??= []).push(j.c[k] = [v[0], v[1], null, null]); } else for (const m of viejo[x.id] || []) m[2] = v[1];
+    }
+    return { j: [...J.values()], hoy: lunes(t), dia: txt(t) };
   }
   async tabla(id) { return this.cerrado() ? { mal: 'cerrado' } : this.echado(id) ? { mal: 'fuera' } : this.ve(id); }
   async borra(id) {

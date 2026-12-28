@@ -1,6 +1,12 @@
-# Marcador de «Mi plan»
+# Competición de Milónidas
 
-Tabla de puntos entre conocidos. La app abre esta página con un nombre o nick, un nivel y unos puntos; aquí se guardan y se enseña la tabla del grupo.
+Tabla entre conocidos. La app abre esta página con un nombre o nick, un nivel y unos resultados; aquí se guardan y se enseña la tabla del grupo.
+
+- **Constancia:** sesiones hechas este mes, de las que tocaban.
+- **Mejora:** lo que ha subido la fuerza de cada persona en los últimos tres meses.
+- **Fuerza:** press de banca y flexiones, cada una en su tabla, según el peso, la edad y el sexo.
+
+La fórmula y sus límites se explican en la propia página, en «Cómo se calcula».
 
 Cada persona sale con una barra de discos en proporción a quien va en cabeza, y arriba se ve el puesto propio y lo que falta para alcanzar a la persona de delante.
 
@@ -19,8 +25,8 @@ Después, cada cambio en este repositorio se pone en marcha solo. El secreto `CL
 
 ## Qué se guarda
 
-- El nombre o nick que elige cada persona (de 2 a 12 letras), su nivel, sesiones, series, repeticiones, kilos, mejora y fuerza. Los menores no envían nivel, kilos, mejora ni fuerza.
-- Nada más: ni edades, ni pesos, ni correos.
+- El nombre o nick que elige cada persona (de 2 a 12 letras), su nivel, las sesiones hechas y previstas de cada mes, su mejora, sus puntos de fuerza, su sexo (si sale en Fuerza o enseña su nivel) y el día en que publica. Los menores solo envían las sesiones.
+- Nada más: ni edades, ni pesos, ni kilos levantados, ni correos. De las versiones anteriores a la 1.24, que aún mandan kilos, series y repeticiones, solo se guardan las sesiones y el nivel.
 - Los datos se piden siempre en la Unión Europea (`jurisdiction('eu')`).
 - Quien pasa 60 días sin publicar se borra solo, y el grupo entero cuando no queda nadie. Cualquiera puede borrarse desde la app o desde la página.
 - De quien es expulsado quedan su nombre y la huella de su llave en ese grupo, para que no vuelva a entrar.
