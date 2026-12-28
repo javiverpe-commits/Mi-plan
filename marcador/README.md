@@ -23,6 +23,10 @@ Cada persona puede crear los suyos desde la app. La app genera un código de 12 
 
 Después, cada cambio en este repositorio se pone en marcha solo. El secreto `CLAVES` solo hace falta para los grupos de las versiones antiguas de la app (1.15 y 1.19).
 
+## Nombres
+
+`src/nombres.js` rechaza insultos, contenido sexual o de odio, teléfonos, direcciones web y nombres que se hacen pasar por la organización. Un nombre ya guardado que deje de valer se esconde a los demás. Lo que se escape lo resuelve quien creó el grupo, expulsando.
+
 ## Qué se guarda
 
 - El nombre o nick que elige cada persona (de 2 a 12 letras), su nivel, las sesiones hechas y previstas de cada mes, su mejora, sus puntos de fuerza, su sexo (si sale en Fuerza o enseña su nivel) y el día en que publica. Los menores solo envían las sesiones.

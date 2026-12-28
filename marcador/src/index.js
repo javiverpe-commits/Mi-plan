@@ -3,6 +3,7 @@
    Cada grupo tiene un código que genera la app: 11 símbolos que salen de la llave de quien lo crea y uno de comprobación.
    Quien tiene esa llave demuestra que el grupo es suyo sin que aquí se guarde nada. CLAVES (secreto) son las claves de los grupos de antes. */
 import { DurableObject } from 'cloudflare:workers';
+import { malNombre } from './nombres.js';
 
 const DIA = 864e5, CADUCA = 60;               // días sin publicar para borrar a alguien
 const MAXJ = 100;                             // personas por grupo
@@ -94,7 +95,7 @@ export class Grupo extends DurableObject {
   /* c: constancia y mejora por meses; z: fuerza; n: nivel; a: último día que publicó; o: publicó con una app de antes de la versión 2 */
   ve(id) {
     const t = Date.now(), J = new Map(), viejo = {}; if (!this.hay) return { j: [], hoy: lunes(t), dia: txt(t) };
-    for (const j of this.sql.exec('SELECT id, i, act, f FROM jug WHERE act >= ? ORDER BY i', t - CADUCA * DIA)) { const v = j.f ? JSON.parse(j.f) : null, a = Array.isArray(v), o = !v || v.v !== 2; J.set(j.id, { i: j.i, yo: j.id === id ? 1 : 0, o: o ? 1 : 0, a: txt(j.act), z: o ? null : v.z, n: a ? v.slice(1) : v && v.n, c: {} }); }   // hasta la 1.16, la columna guardaba solo la fuerza
+    for (const j of this.sql.exec('SELECT id, i, act, f FROM jug WHERE act >= ? ORDER BY i', t - CADUCA * DIA)) { if (j.id !== id && malNombre(j.i)) continue; const v = j.f ? JSON.parse(j.f) : null, a = Array.isArray(v), o = !v || v.v !== 2; J.set(j.id, { i: j.i, yo: j.id === id ? 1 : 0, o: o ? 1 : 0, a: txt(j.act), z: o ? null : v.z, n: a ? v.slice(1) : v && v.n, c: {} }); }   // hasta la 1.16, la columna guardaba solo la fuerza
     for (const x of this.sql.exec('SELECT id, per, v FROM pts ORDER BY per')) {   // primero «c», luego «m» y «s»: lo guardado antes de la versión 2 solo rellena huecos
       const j = J.get(x.id), k = x.per.slice(1); if (!j) continue; const v = JSON.parse(x.v);
       if (x.per[0] === 'c') j.c[k] = v; else if (x.per[0] === 'm') { if (!j.c[k]) (viejo[x.id] ??= []).push(j.c[k] = [v[0], v[1], null, null]); } else for (const m of viejo[x.id] || []) m[2] = v[1];
@@ -153,6 +154,7 @@ export default {
     if (o.a === 'publica') {
       if (esFecha(o.x) && txt(Date.now()) > o.x) return di({ mal: 'vieja' }, 409);  // versión de prueba caducada
       const p = limpia(o.p, Date.now()); if (!p || !nick) return di({ mal: 'datos' }, 400);
+      if (malNombre(o.i)) return di({ mal: 'nombre' }, 409);
       let r = await gr.publica(id, o.i, p, !c);
       if (r.mal === 'nuevo') r = await ns.get(ns.idFromName('registro')).cupo() ? await gr.publica(id, o.i, p, true) : { mal: 'cupo' };
       if (mio && !r.mal) r = await gr.admin(id);
